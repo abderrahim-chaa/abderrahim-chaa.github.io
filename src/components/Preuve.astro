@@ -1,0 +1,17 @@
+---
+// Une preuve : une vraie image du projet et sa légende. "zoom" ouvre l'image en grand.
+import { Image, getImage } from 'astro:assets';
+interface Props { nom: string; alt: string; zoom?: boolean; clair?: boolean; etroit?: boolean }
+const { nom, alt, zoom = false, clair = false, etroit = false } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/*.webp', { eager: true });
+const image = images[`../assets/${nom}.webp`]?.default;
+if (!image) throw new Error(`Image introuvable : ${nom}`);
+const largeurs = [420, 760, 1100, 1600].filter((l) => l < image.width).concat(image.width);
+const grand = zoom ? (await getImage({ src: image, format: 'webp', quality: 88 })).src : undefined;
+---
+<figure class:list={['preuve', { clair, etroit }]}>
+  {zoom
+    ? <a href={grand} target="_blank" rel="noopener"><Image src={image} alt={alt} widths={largeurs} sizes="(max-width:900px) 92vw, 44rem" loading="lazy" /><span class="agrandir">Voir en grand</span></a>
+    : <Image src={image} alt={alt} widths={largeurs} sizes="(max-width:900px) 92vw, 44rem" loading="lazy" />}
+  <figcaption><slot /></figcaption>
+</figure>

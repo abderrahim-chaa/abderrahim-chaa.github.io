@@ -1,0 +1,10 @@
+---
+import Anneaux from './Anneaux.astro';
+interface Props { titre: string; anneau: number }
+const { titre, anneau } = Astro.props;
+---
+<div class="ouverture">
+  <Anneaux anneau={anneau} />
+  <h1>{titre}</h1>
+  <slot />
+</div>

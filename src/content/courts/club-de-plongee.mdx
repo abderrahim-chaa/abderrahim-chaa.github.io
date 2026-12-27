@@ -1,0 +1,14 @@
+---
+ordre: 7
+titre: Club de plongée
+accroche: Une base de données de 15 tables
+type: academique
+quand: BUT 1
+---
+import Preuve from '../../components/Preuve.astro';
+
+SAE 1.04. Un club de plongée doit suivre ses membres, leurs niveaux, le matériel prêté et les sorties en mer. Nous avons d'abord dessiné le modèle, puis créé la base : 15 tables et 572 lignes de SQL.
+
+Tout l'enjeu est de traduire des règles du monde réel. Une plongée, par exemple, a toujours un directeur, mais pas toujours un bateau.
+
+<Preuve nom="plongee-modele" zoom clair alt="Modèle entité-association du club : dix entités, dont Membres, Plongée, Matériel, Niveau et Palanquée, reliées par leurs associations">Le modèle entité-association. Les nombres sur les traits indiquent combien de fois un élément peut participer à chaque lien.</Preuve>

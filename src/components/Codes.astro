@@ -1,0 +1,5 @@
+---
+interface Props { liste: string[] }
+const { liste } = Astro.props;
+---
+{liste.length > 0 && <p class="codes"><span class="invisible">Compétences du BUT : </span>{liste.map((c, i) => <>{i > 0 && <span class="invisible">, </span>}<span>{c}</span></>)}</p>}

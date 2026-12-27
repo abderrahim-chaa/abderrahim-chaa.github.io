@@ -1,0 +1,59 @@
+---
+ordre: 5
+titre: Blackjack
+question: Comment reproduire les règles et les mécaniques du Blackjack dans une application Java fonctionnelle et fiable ?
+resume: Un jeu complet en Java, en binôme, avec un joueur virtuel qui calcule ses chances.
+type: academique
+cadre: Académique, SAE 1.01 et 1.02
+periode: Semestre 1 du BUT, fin 2025
+equipe: 2 étudiants
+role: Architecture du jeu, croupier, joueurs et sabot
+outils: [Java, GitLab]
+schema: blackjack
+competences:
+  - { texte: Découper un programme en classes qui ont chacune un rôle }
+  - { texte: Utiliser une simulation pour estimer une probabilité, vers: c2-algorithmes }
+  - { texte: Partager un même code à deux avec Git }
+suite: Approfondir mes compétences en programmation, en algorithmique, en simulation et en statistiques.
+---
+import Console from '../../components/Console.astro';
+
+## Le point de départ
+
+Pour notre première SAE, il fallait programmer un Blackjack jouable dans la console, avec des joueurs humains ou virtuels. Une contrainte nous obligeait à gérer nos tableaux nous-mêmes, sans les listes toutes prêtes de Java.
+
+## Ce que j'ai fait
+
+J'ai écrit la boucle du jeu, les mises et le sabot, c'est-à-dire les paquets mélangés. Pour la seconde version, j'ai construit l'architecture : la partie, les joueurs, le croupier et le menu.
+
+Mon coéquipier a développé les cartes, l'affichage et le joueur virtuel. J'ai aussi contribué à ce dernier.
+
+<Console label="Extrait d'une partie de Blackjack" legende="Extrait d'une vraie partie, jouée ici par le joueur virtuel." texte={`Distribution des cartes...
+Joueur 1 : solde = 9.0 € / mise = 1.0 € / cartes : dix et as.
+Tu as 21 points.
+
+Le Croupier a une carte visible : roi
+
+--> Tour du Joueur 1
+Black Jack !!!
+
+--> Tour du croupier
+Le croupier a les cartes roi et dame. Il a 20 points.
+
+--> Résultats de la partie <--
+Gagné ! Tu remportes 3.0 €.
+Nouveau Solde : 12.0 €`} />
+
+## Les résultats
+
+Le joueur virtuel ne devine pas. Il simule un très grand nombre de tirages pour estimer le score du croupier, puis choisit l'action la plus rentable. Il nous a fallu environ 1 000 000 de tirages par carte de départ pour obtenir des probabilités stables.
+
+Nous avons ensuite changé la récompense d'un Blackjack. Payé 2,5 fois la mise, le joueur perd à la longue. Payé 3 fois, il gagne.
+
+## Ce qui a résisté
+
+Avec moins de 100 000 tirages, le joueur virtuel hésitait sur les cas serrés, comme 16 points contre un 10. Nous avons donc comparé les résultats en augmentant le nombre de tirages, jusqu'à ce qu'ils ne bougent plus.
+
+## La place de l'IA
+
+Elle nous a servi d'aide : comprendre un problème, repérer une erreur, améliorer un passage. Nous avons adapté et vérifié les solutions.

@@ -1,0 +1,21 @@
+---
+ordre: 3
+titre: Base de scolarité
+accroche: 19 tables, 14 vues et des données à nettoyer
+type: academique
+quand: BUT 1
+---
+import Console from '../../components/Console.astro';
+
+SAE 2.04, en équipe de 3. Nous avons conçu une base Oracle de 19 tables, puis importé des fichiers CSV qui contenaient des erreurs.
+
+Nous avons écrit 14 contrôles pour les trouver, comme une note au-dessus du barème, une adresse en double ou un étudiant sans inscription, puis les corrections. 14 vues présentent ensuite les résultats.
+
+<Console label="Extrait de code SQL : une vue" legende="Une de nos vues : la moyenne pondérée par cours. NULLIF évite une division par zéro quand un cours n'a pas de coefficient." texte={`CREATE OR REPLACE VIEW V_MOYENNE_COURS AS
+SELECT o.idEtudiant, c.idCours, c.idSemestre,
+       ROUND(SUM(o.note * ev.coefficient)
+             / NULLIF(SUM(ev.coefficient), 0), 2) AS moyenne_cours
+FROM OBTENIR_NOTE o
+JOIN EVALUATIONS ev ON o.idEvaluation = ev.idEvaluation
+JOIN COURS c ON ev.idCours = c.idCours
+GROUP BY o.idEtudiant, c.idCours, c.idSemestre;`} />

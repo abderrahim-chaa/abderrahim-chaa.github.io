@@ -1,0 +1,60 @@
+---
+ordre: 6
+titre: Dominion Seaside
+question: Comment traduire les règles d'un jeu complexe en code fiable ?
+resume: Un jeu de cartes programmé en Java, en binôme, avec son interface et ses tests.
+type: academique
+cadre: Académique, SAE 2.01
+periode: Semestre 2 du BUT, 2026
+equipe: 2 étudiants
+role: Cartes du jeu et tests unitaires
+outils: [Java, JavaFX, JUnit, Maven]
+schema: dominion
+competences:
+  - { texte: Représenter les zones et les piles d'un jeu avec des objets, vers: c2-structures }
+  - { texte: Écrire des tests qui visent les cas particuliers }
+  - { texte: Relier un programme à une interface graphique }
+suite: Améliorer mes compétences en conception logicielle, en architecture et en modélisation avant de passer au développement.
+---
+import Console from '../../components/Console.astro';
+
+## Le point de départ
+
+Dominion est un jeu de cartes où chaque carte peut modifier les règles. L'extension Seaside ajoute des cartes dont l'effet dure jusqu'au tour suivant. Il fallait programmer le moteur à partir d'une base fournie, puis son interface.
+
+## Ce que j'ai fait
+
+J'ai programmé les cartes de base, Trésor et Victoire, puis des cartes Action, Attaque et Durée de Seaside. Certaines demandent un choix au joueur, d'autres réagissent aux cartes des adversaires.
+
+J'ai écrit des tests en plus de ceux fournis, et contribué à l'interface en JavaFX.
+
+## Les résultats
+
+Mes 28 tests visent les situations que l'on oublie facilement. Celui-ci vérifie ce qui se passe quand un joueur a déjà la carte demandée.
+
+<Console label="Extrait de code Java : un test unitaire" legende="Un de mes tests : si le joueur montre une Province, l'Explorateur doit lui donner un Or." texte={`@Test
+void test_explorer_with_province_revealed() {
+    setup2pGame("Explorer");
+    Card explorer = getCardFromSupply("Explorer");
+    Card province = getCardFromSupply("Province");
+
+    explorer.moveTo(p1.hand);
+    province.moveTo(p1.hand);
+
+    playTurn("HAND:Explorer", "HAND:Province", "");
+
+    Card gold = p1.hand.getLast();
+    assertEquals("Gold", gold.getName());
+
+    endTurn();
+}`} />
+
+## Ce qui a résisté
+
+Les cartes se répondent. Le Phare, par exemple, protège de toutes les attaques : j'ai vérifié cette immunité face à plusieurs d'entre elles. Autre piège, une pile vide : que fait une carte qui distribue des Malédictions quand il n'en reste plus ?
+
+Avec autant de règles qui se croisent, se lancer trop vite dans le code coûte cher. C'est pour cela que je veux progresser en conception.
+
+## La place de l'IA
+
+Je m'en suis surtout servi pour comprendre des notions de conception et réfléchir aux mécaniques du jeu. J'ai adapté et vérifié ce que j'en ai tiré.

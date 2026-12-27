@@ -1,0 +1,16 @@
+---
+interface Props { anneau: number }
+const { anneau } = Astro.props;
+const rayons = [190, 158, 128, 100, 74];
+---
+<div class="arc" aria-hidden="true">
+  <svg viewBox="0 0 400 400">
+    {rayons.map((r, i) => (
+      <g class={i === anneau ? 'vif' : undefined}>
+        <circle cx="200" cy="200" r={r} stroke-width=".7" />
+        <circle cx="200" cy="200" r={r - 5} stroke-width={i % 2 ? 5 : 3.4} stroke-dasharray={i % 2 ? '.6 3.2' : '.5 6'} />
+        <circle cx="200" cy="200" r={r - 24} stroke-width=".5" />
+      </g>
+    ))}
+  </svg>
+</div>

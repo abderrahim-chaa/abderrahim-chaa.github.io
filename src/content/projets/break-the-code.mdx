@@ -1,0 +1,63 @@
+---
+ordre: 1
+titre: Break the Code
+question: Comment rendre l'apprentissage de la cybersécurité ludique, immersif et accessible à travers une compétition ?
+resume: Une compétition de 42 défis pour une association, en équipe de 5. J'y suis Scrum Master.
+type: academique
+cadre: Académique, SAE 3.01, pour une association
+periode: Septembre 2026 à janvier 2027, en cours
+equipe: 5 étudiants, 4 sprints terminés
+role: Scrum Master
+outils: [CTFd, Python, Docker, Debian, GitLab, Trello]
+image: ../../assets/ctf-barnabe.webp
+alt: Barnabé, un vieux blaireau automate au nœud papillon rouge, tient un micro dans la vitrine d'une boutique de jouets
+credit: Barnabé, la mascotte du jeu. Image générée avec l'IA.
+competences:
+  - { texte: Développer une extension et appliquer les règles côté serveur, vers: c2-securisation }
+  - { texte: Sécuriser un serveur Linux exposé sur Internet, vers: c3-securite }
+  - { texte: Retirer un secret du code, vers: c4-confidentialite }
+  - { texte: Animer une équipe en sprints avec Scrum }
+suite: Concevoir, déployer et sécuriser des infrastructures plus complexes, tout en approfondissant mes compétences offensives et défensives.
+---
+import Preuve from '../../components/Preuve.astro';
+
+## Le point de départ
+
+Une association nous a demandé un CTF : une compétition où chaque équipe résout des défis de cybersécurité pour marquer des points. Nous avons imaginé « Panne chez Barnabé », 42 défis répartis en 8 catégories, dans une vieille boutique de jouets sabotée.
+
+Le client a posé des contraintes précises, dont un temps limité pour chaque défi.
+
+<div class="paire">
+<Preuve nom="ctf-cameras" zoom alt="Page des défis en thème sombre : une étagère de jouets, deux défis en vitrine et un plan des huit catégories présentées comme des caméras">La page des défis, en thème sombre. Chaque catégorie est un rayon de la boutique, surveillé par une caméra. Le nom de l'équipe de test est masqué.</Preuve>
+<Preuve nom="ctf-rayons" zoom alt="Rayons OSINT et Encodage : des jouets posés sur des étagères en bois, chacun avec l'étiquette d'un défi et ses points, gardés par un hibou">Deux rayons de défis. Chaque jouet est un défi, avec son étiquette et ses points.</Preuve>
+</div>
+
+## Ce que j'ai fait
+
+**Au premier sprint, j'ai sécurisé le serveur** : comptes personnels, connexion SSH par clé, pare-feu UFW et Fail2ban contre les tentatives répétées. L'équipe a déployé CTFd et Docker, j'ai vérifié leur fonctionnement.
+
+**Ensuite, j'ai organisé le travail commun** : dépôt restructuré, guide de création des défis, puis thèmes clair et sombre.
+
+**Au quatrième sprint, j'ai développé un plugin de temps limité.** Le chronomètre démarre quand une équipe ouvre un défi, et le rouvrir ne le remet pas à zéro. C'est le serveur qui refuse une réponse tardive, même juste : on ne peut pas tricher depuis le navigateur.
+
+<Preuve nom="ctf-chrono" etroit alt="Fiche d'un défi à 50 points avec un compte à rebours affichant 19 minutes et 55 secondes">Mon plugin en fonctionnement : il reste 19 min 55 s à l'équipe pour ce défi à 50 points.</Preuve>
+
+## Les résultats
+
+La durée suit la difficulté, et une page d'administration permet de l'ajuster défi par défi.
+
+<figure class="durees"><div class="barres"><div style="--v:20"><span>20 min</span><i></i><b>50 pts</b></div><div style="--v:30"><span>30 min</span><i></i><b>100 pts</b></div><div style="--v:45"><span>45 min</span><i></i><b>200 pts</b></div><div style="--v:60"><span>60 min</span><i></i><b>300 pts</b></div><div style="--v:90"><span>90 min</span><i></i><b>500 pts</b></div></div><figcaption>Plus un défi rapporte de points, plus l'équipe a de temps.</figcaption></figure>
+
+J'ai aussi vérifié les 42 défis un par un avant l'oral : numéros, difficulté, indices et nombre de tentatives. Nous comptons 21 défis techniques, pour 20 demandés.
+
+<Preuve nom="ctf-burndown" zoom clair alt="Burndown chart du sprint 1 : neuf tâches au départ, un plateau pendant quatre jours, puis zéro tâche restante le 8 octobre">Le suivi du sprint 1. La courbe réelle reste plate plusieurs jours, puis passe sous la courbe idéale : tout est terminé la veille de l'échéance.</Preuve>
+
+## Ce qui a résisté
+
+CTFd ne propose rien pour limiter le temps, et une fonction sur laquelle je comptais n'existait plus dans notre version. Un plugin défectueux peut aussi empêcher la plateforme de démarrer : j'ai donc sauvegardé la base à chaque étape et préparé un retour arrière.
+
+Côté équipe, trop de corrections sont arrivées dans les derniers jours. J'en retiens qu'il faut vérifier la conformité au fil de l'eau, pas à la fin du sprint.
+
+## La place de l'IA
+
+Elle nous a aidés sur l'infrastructure, la conception de défis, la documentation et l'audit. Les décisions ont été prises en équipe, selon les demandes du client, et nous avons vérifié les résultats.

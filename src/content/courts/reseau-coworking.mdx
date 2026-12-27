@@ -1,0 +1,19 @@
+---
+ordre: 4
+titre: Réseau d'un coworking
+accroche: 7 réseaux séparés, un pare-feu et un serveur web sécurisé
+type: academique
+quand: BUT 1
+---
+import Preuve from '../../components/Preuve.astro';
+import Schema from '../../components/Schema.astro';
+
+SAE 2.03, en équipe de 4. Nous avons conçu le réseau d'un espace de coworking à Montpellier, puis monté un prototype de serveur. Le dernier rapport est rédigé en anglais.
+
+Le réseau est coupé en 7 VLAN : par défaut, tout est bloqué, et un invité connecté au Wi-Fi n'accède qu'à Internet.
+
+<figure class="preuve"><Schema nom="reseau" /><figcaption>Le réseau, redessiné d'après notre rendu. Les adresses sont retirées volontairement.</figcaption></figure>
+
+Le prototype réunit un serveur web Nginx, PHP et une base PostgreSQL sur une machine virtuelle Ubuntu. Il est protégé par SSH renforcé, un pare-feu UFW et Fail2ban.
+
+<Preuve nom="coworking-serveur" etroit alt="Page de test du serveur : base de données ok, nginx 1.28.3, PHP 8.5.4">Notre page de test : le serveur web répond et joint la base de données.</Preuve>

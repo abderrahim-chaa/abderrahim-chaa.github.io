@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Ouverture from '../components/Ouverture.astro';
+import Suite from '../components/Suite.astro';
+---
+<Base titre="Parcours et CV" description="Formation, expériences et projet professionnel d'Abderrahim Chaa, étudiant en BUT Informatique. CV en PDF à télécharger." page={2}>
+  <Ouverture titre="Parcours et CV" anneau={2}><p>De mes premiers blocs Scratch à la gestion de projets en cybersécurité.</p><p class="actions"><a class="bouton" href="/cv-abderrahim-chaa.pdf" data-astro-reload download>Télécharger mon CV</a><a class="lien" href="/cv-abderrahim-chaa.pdf" data-astro-reload>Le lire en ligne</a></p></Ouverture>
+  <div class="bande">
+    <ol class="ligne">
+      <li><span>Collège</span><div><h2>Scratch, le déclic</h2><p>Je découvre l'algorithmique et la façon dont les éléments s'assemblent.</p></div></li>
+      <li><span>2022</span><div><h2>Stage de 3e à la mairie de Nîmes</h2><p>Demandes administratives et gestion de données.</p></div></li>
+      <li><span>Lycée</span><div><h2>Bac général, spécialités NSI et Mathématiques</h2><p>Mention Assez Bien. Mes <a class="lien" href="/projets/#projets-du-lycee">premiers programmes en Python</a>.</p></div></li>
+      <li><span>Pendant ce temps</span><div><h2>Serveurs GTA RP et bots Discord</h2><p>Lua, JavaScript et Python, avec une équipe à coordonner, des tâches suivies sur Trello et des mises à jour à livrer aux joueurs.</p></div></li>
+      <li><span>Depuis 2025</span><div><h2>BUT Informatique, parcours IAMSI</h2><p>IUT de Montpellier-Sète. Programmation, bases de données, systèmes, réseaux et gestion de projet.</p></div></li>
+      <li class="futur"><span>Avril à juin 2027</span><div><h2>Stage recherché</h2><p>Du 5 avril au 11 juin 2027. Cybersécurité, administration systèmes et réseaux, autour de Montpellier.</p></div></li>
+      <li class="futur"><span>Septembre 2027</span><div><h2>Alternance envisagée</h2><p>Pour ma troisième année de BUT.</p></div></li>
+    </ol>
+    <section class="projet-pro">
+      <h2>Mon projet professionnel</h2>
+      <div>
+        <p>Je veux devenir <strong>chef de projet en cybersécurité</strong>, puis évoluer vers le management des systèmes d'information.</p>
+        <p>Au départ, j'envisageais le métier d'analyste SOC, qui surveille et défend les systèmes. Aujourd'hui, je vise la gestion de projet dans ce même domaine.</p>
+        <p>Je veux d'abord consolider mes bases techniques : c'est le sens du stage que je cherche, puis de l'alternance.</p>
+      </div>
+    </section>
+    <section class="projet-pro">
+      <h2>Mes outils</h2>
+      <div>
+        <p>Ceux que j'ai déjà utilisés, en projet ou en cours.</p>
+        <ul class="consoles outils">
+          <li><b>Développement</b>Java, JavaFX, JUnit, Python, PHP, JavaScript, Lua, HTML, CSS</li>
+          <li><b>Données</b>SQL, notions de PL/SQL, Oracle, PostgreSQL</li>
+          <li><b>Systèmes et réseaux</b>Linux (Debian, Ubuntu), Windows, Docker, SSH, UFW, Fail2ban, GNS3, Wireshark</li>
+          <li><b>Projet</b>Git, GitLab, GitHub, Trello, Scrum</li>
+          <li><b>IA et création</b>Ollama, Faster-Whisper, Roblox Studio, Blender</li>
+        </ul>
+      </div>
+    </section>
+    <section class="projet-pro" id="methode-ia">
+      <h2>Ma méthode avec l'IA</h2>
+      <ul class="consoles outils methode">
+        <li><b>Avant</b><p>Je me renseigne d'abord sur le sujet et j'essaie de le comprendre par moi-même. Ensuite, je fais mon plan : noter mes idées, découper le travail, repérer les outils et les notions de cours dont j'aurai besoin.</p></li>
+        <li><b>Après</b><p>Je teste le résultat et je le compare à mon plan. S'il ne correspond pas, je le corrige moi-même ou je demande une modification. Je relis aussi le code pour comprendre la méthode choisie. Si un point m'échappe, je demande une explication claire.</p></li>
+        <li><b>Quand elle se trompe</b><p>Pour <a class="lien" href="/projets/jarvis/">JARVIS</a>, je voulais une voix proche de celle de l'assistant d'Iron Man. L'IA s'est trompée plusieurs fois. À chaque essai, j'ai analysé le résultat et expliqué précisément ce qui n'allait pas.</p></li>
+      </ul>
+    </section>
+    <div class="plus"><div><h2>Langues</h2><p>Anglais B2, arabe B2, espagnol A2</p></div><div><h2>Certifications</h2><p>PIX 2022 et 2025</p></div><div><h2>Mobilité</h2><p>Montpellier, permis B</p></div></div>
+  </div>
+  <Suite apres={2} />
+</Base>

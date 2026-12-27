@@ -1,0 +1,9 @@
+---
+// Un extrait de texte : code, partie jouée ou échange. "capture" ajoute un lien vers l'image d'origine.
+interface Props { label: string; texte: string; legende: string; capture?: string }
+const { label, texte, legende, capture } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/*.webp', { eager: true });
+const image = capture ? images[`../assets/${capture}.webp`]?.default : undefined;
+if (capture && !image) throw new Error(`Image introuvable : ${capture}`);
+---
+<figure class={capture ? 'console souple' : 'console'}><pre tabindex="0" role="region" aria-label={label}>{texte}</pre><figcaption>{legende}{image && <> <a class="lien" href={image.src} target="_blank" rel="noopener">Voir la capture</a></>}</figcaption></figure>

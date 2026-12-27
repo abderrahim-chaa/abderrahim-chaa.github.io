@@ -1,0 +1,77 @@
+---
+// Une gravure par passion, dessinée par calcul : trait ambré pour l'objet, acier pour les lignes de construction.
+interface Props { nom: 'manette' | 'panier' | 'bouclier' | 'bobine' }
+const { nom } = Astro.props;
+const vues = { manette: '0 0 480 300', panier: '0 0 480 340', bouclier: '0 0 400 340', bobine: '0 0 520 400' };
+const n1 = (v: number) => Math.round(v * 10) / 10;
+const TAU = Math.PI * 2;
+// Des hachures à 45 degrés, à découper dans une forme.
+const hachures = (x0: number, y0: number, x1: number, y1: number, pas: number) => { let d = ''; const h = y1 - y0; for (let x = x0 - h; x < x1; x += pas) d += `M${n1(x)} ${y1}l${h} ${-h}`; return d; };
+const cran = (cx: number, cy: number, r: number, l: number, n: number) => { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * TAU, c = Math.cos(a), s = Math.sin(a); d += `M${n1(cx + c * r)} ${n1(cy + s * r)}L${n1(cx + c * (r - l))} ${n1(cy + s * (r - l))}`; } return d; };
+
+// Le tir : la même balle à plusieurs instants, sur sa parabole.
+const y = (x: number) => 45 + 0.00642 * (x - 247) ** 2;
+const instants = [52, 82, 114, 149];
+let tir = 'M40 320'; for (let x = 50; x <= 375; x += 5) tir += `L${x} ${n1(y(x))}`;
+// Le filet : des mailles entre l'anneau et sa sortie.
+let filet = ''; { const N = 12, E = 5, pt = (i: number, k: number) => { const u = k / E, a = (i + (k % 2) / 2) / N * TAU, r = 45 - 21 * Math.sqrt(u); return `${n1(375 + Math.cos(a) * r)} ${n1(166 + u * 74 + Math.sin(a) * r * 0.25)}`; }; for (let k = 0; k < E; k++) for (let i = 0; i < N; i++) { const d = k % 2; filet += `M${pt(i, k)}L${pt(i, k + 1)}M${pt(i, k)}L${pt(i + (d ? 1 : -1), k + 1)}`; } }
+
+// La pellicule quitte la bobine : une courbe, ses deux bords et ses perforations.
+const P = [[200, 334], [330, 334], [330, 268], [540, 300]];
+const B = (t: number) => { const u = 1 - t, c = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t], e = [3 * u * u, 6 * u * t, 3 * t * t]; const x = c.reduce((s, v, i) => s + v * P[i][0], 0), y = c.reduce((s, v, i) => s + v * P[i][1], 0); let dx = 0, dy = 0; e.forEach((v, i) => { dx += v * (P[i + 1][0] - P[i][0]); dy += v * (P[i + 1][1] - P[i][1]); }); const l = Math.hypot(dx, dy); return { x, y, a: Math.atan2(dy, dx), nx: -dy / l, ny: dx / l }; };
+const bord = (o: number) => { let d = ''; for (let i = 0; i <= 60; i++) { const p = B(i / 60); d += `${i ? 'L' : 'M'}${n1(p.x + p.nx * o)} ${n1(p.y + p.ny * o)}`; } return d; };
+const pas: { x: number; y: number; a: number; nx: number; ny: number }[] = []; { let d = 0, q = B(0); for (let i = 1; i <= 600; i++) { const p = B(i / 600); d += Math.hypot(p.x - q.x, p.y - q.y); q = p; if (d >= 11) { pas.push(p); d = 0; } } }
+const trous = [...Array(5)].map((_, i) => { const a = i / 5 * TAU - Math.PI / 2; return [n1(200 + Math.cos(a) * 82), n1(200 + Math.sin(a) * 82)]; });
+
+const corps = 'M150 70C120 66 96 78 84 110C66 158 48 208 55 238C61 261 86 263 104 244C121 226 134 206 158 201L322 201C346 206 359 226 376 244C394 263 419 261 425 238C432 208 414 158 396 110C384 78 360 66 330 70C318 72 312 80 300 80L180 80C168 80 162 72 150 70Z';
+const ecu = 'M200 20C160 48 110 58 70 58L70 158C70 236 126 290 200 322C274 290 330 236 330 158L330 58C290 58 240 48 200 20Z';
+---
+<div class={`gravure ${nom}`} aria-hidden="true">
+  <svg viewBox={vues[nom]}>
+    {nom === 'manette' && <>
+      <defs><clipPath id="g-manette"><path d={corps} /></clipPath><clipPath id="g-poignee"><path d="M40 176C90 172 128 184 168 204L168 280H40Z" /></clipPath></defs>
+      <g class="trace"><circle cx="240" cy="150" r="146" /><path d={cran(240, 150, 142, 7, 120)} /><circle cx="240" cy="150" r="112" /><path d="M240 0V300M20 150H460" stroke-dasharray="14 4 2 4" /></g>
+      {[undefined, 'translate(480 0) scale(-1 1)'].map((t) => <g transform={t}><path class="gachette" d="M112 74C114 46 136 34 164 40L168 70" /><path class="gachette" d="M94 104C96 68 122 50 160 56L172 84" /></g>)}
+      <path class="fond" d={corps} />
+      <g clip-path="url(#g-manette)">{[undefined, 'translate(480 0) scale(-1 1)'].map((t) => <g transform={t}><path class="ombre" clip-path="url(#g-poignee)" d={hachures(40, 170, 180, 280, 5)} /><path d="M40 176C90 172 128 184 168 204" /></g>)}</g>
+      <path class="fort" d={corps} />
+      <path d="M150 78C126 74 104 84 92 113C75 160 58 208 63 235C67 251 84 252 98 238C116 219 131 199 157 193L323 193C349 199 364 219 382 238C396 252 413 251 417 235C422 208 405 160 388 113C376 84 354 74 330 78" />
+      {[186, 294].map((x) => <><circle class="fond" cx={x} cy="162" r="30" /><circle class="fort" cx={x} cy="162" r="30" /><path d={cran(x, 162, 28, 4.5, 40)} /><circle cx={x} cy="162" r="20" /><circle cx={x} cy="162" r="14" /></>)}
+      <path class="fort" d="M125 98h14v13h13v14h-13v13h-14v-13h-13v-14h13z" /><circle cx="132" cy="118" r="4" /><circle cx="132" cy="118" r="29" />
+      <circle cx="348" cy="118" r="33" />{[[0, -19], [19, 0], [0, 19], [-19, 0]].map(([a, b]) => <><circle class="fort" cx={348 + a} cy={118 + b} r="8.5" /><circle cx={348 + a} cy={118 + b} r="5.5" /></>)}
+      <rect x="208" y="92" width="64" height="34" rx="4" /><path class="ombre" d="M214 120l22-22M224 120l22-22M234 120l22-22M244 120l22-22" /><circle cx="240" cy="142" r="6" /><path d="M192 104v12M288 104v12" />
+    </>}
+    {nom === 'panier' && <>
+      <g class="trace"><path d={tir} stroke-dasharray="2 7" /><path d="M247 20V320M20 320H470" stroke-dasharray="14 4 2 4" /><path d={cran(247, 320, 0, 0, 0) + [...Array(43)].map((_, i) => `M${40 + i * 10} 320v${i % 5 ? 5 : 10}`).join('')} /><path d="M375 178V320" stroke-dasharray="14 4 2 4" /></g>
+      <path class="fort" d="M288 40H462V152H288Z" /><path d="M294 46H456V146H294Z" /><path d="M342 88H408V138H342ZM346 92H404V134H346Z" />
+      <path class="ombre" d="M294 76l30-30M294 86l40-40M294 96l50-50M416 146l40-40M426 146l30-30M436 146l20-20" />
+      <path class="fort" d="M363 152v8h24v-8" />
+      <path class="fin" d={filet} />
+      <ellipse class="fort" cx="375" cy="166" rx="47" ry="12" /><ellipse cx="375" cy="166" rx="43" ry="9.5" />
+      {instants.map((x, i) => <circle class="passe" cx={x} cy={n1(y(x))} r="25" opacity={0.25 + i * 0.17} />)}
+      <g transform={`translate(190 ${n1(y(190))}) rotate(-24)`}><circle class="fond" r="26" /><path class="ombre" d="M-14 21L21 -14M-6 25L25 -6M3 25.500L25.5 3M-20 16L16 -20" /><circle class="fort" r="26" /><path d="M-26 0H26M0 -26V26M-18.5 -18.500C-7 -8 -7 8 -18.5 18.500M18.5 -18.500C7 -8 7 8 18.5 18.5" /></g>
+    </>}
+    {nom === 'bouclier' && <>
+      <defs><clipPath id="g-ecu"><path d={ecu} transform="translate(200 165) scale(.87) translate(-200 -165)" /></clipPath><clipPath id="g-quartiers"><path d="M200 0H400V165H200ZM0 165H200V340H0Z" /></clipPath></defs>
+      <g class="trace"><path d="M200 0V340M40 165H360" stroke-dasharray="14 4 2 4" /></g>
+      <path class="fond" d={ecu} /><path class="fort" d={ecu} /><path d={ecu} transform="translate(200 165) scale(.95) translate(-200 -165)" />
+      <g clip-path="url(#g-ecu)"><path class="ombre" clip-path="url(#g-quartiers)" d={hachures(60, 20, 340, 322, 6)} /><path d="M200 0V340M0 165H400" />
+        <circle class="fond" cx="200" cy="165" r="86" /></g>
+      <path class="fort" d={ecu} transform="translate(200 165) scale(.87) translate(-200 -165)" />
+      <circle class="fort" cx="200" cy="165" r="86" /><path d={cran(200, 165, 83, 8, 90)} /><circle cx="200" cy="165" r="72" /><path class="fin" d={cran(200, 165, 56, 5, 48)} /><circle cx="200" cy="165" r="58" />
+      <path d={[-15, -5, 5, 15].map((o) => `M${200 + o} 140V${o % 15 ? 118 : 124}M${200 + o} 190V${o % 15 ? 212 : 206}M175 ${165 + o}H${o % 15 ? 153 : 159}M225 ${165 + o}H${o % 15 ? 247 : 241}`).join('')} />
+      <rect class="fond" x="175" y="140" width="50" height="50" rx="3" /><rect class="fort" x="175" y="140" width="50" height="50" rx="3" /><rect class="coeur" x="186" y="151" width="28" height="28" rx="1.5" />
+      {[[88, 74], [312, 74], [82, 165], [318, 165], [200, 38], [200, 303]].map(([a, b]) => <circle class="fond rivet" cx={a} cy={b} r="3.5" />)}
+    </>}
+    {nom === 'bobine' && <>
+      <defs><mask id="g-bobine"><rect width="520" height="400" fill="#fff" />{trous.map(([a, b]) => <circle cx={a} cy={b} r="35" fill="#000" />)}<circle cx="200" cy="200" r="30" fill="#000" /></mask><clipPath id="g-disque"><circle cx="200" cy="200" r="126" /></clipPath></defs>
+      <g class="trace"><circle cx="200" cy="200" r="184" /><path d={cran(200, 200, 180, 7, 150)} /><path d="M200 4V396M4 200H400" stroke-dasharray="14 4 2 4" /></g>
+      <path class="fort" d={bord(19)} /><path class="fort" d={bord(-19)} /><path d={bord(11)} /><path d={bord(-11)} />
+      {pas.map((p, i) => <><g transform={`translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1(p.a * 360 / TAU)})`}><rect x="-2.5" y="-17" width="5" height="4" /><rect x="-2.5" y="13" width="5" height="4" />{i % 4 === 2 && <path d="M5.5 -11V11" />}</g></>)}
+      <circle class="fond" cx="200" cy="200" r="153" /><circle class="fort" cx="200" cy="200" r="153" /><circle cx="200" cy="200" r="147" /><circle cx="200" cy="200" r="126" /><path d={cran(200, 200, 144, 6, 100)} />
+      <g mask="url(#g-bobine)"><g clip-path="url(#g-disque)"><path class="ombre" d={hachures(70, 70, 330, 330, 7)} /></g></g>
+      {trous.map(([a, b]) => <><circle class="fort" cx={a} cy={b} r="35" /><circle cx={a} cy={b} r="30" /></>)}
+      <circle class="fort" cx="200" cy="200" r="30" /><circle cx="200" cy="200" r="21" /><path d={cran(200, 200, 28, 5, 30)} /><path class="fort" d="M193 193h14v14h-14z" />
+    </>}
+  </svg>
+</div>

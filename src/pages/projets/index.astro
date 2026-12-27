@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Codes from '../../components/Codes.astro';
+import Ouverture from '../../components/Ouverture.astro';
+import { codes } from '../../donnees/pages';
+import Suite from '../../components/Suite.astro';
+import Schema from '../../components/Schema.astro';
+import Secret from '../../components/Secret.astro';
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const courts = await Promise.all((await getCollection('courts')).sort((a, b) => a.data.ordre - b.data.ordre).map(async (c) => ({ ...c, Contenu: (await render(c)).Content })));
+const nomType = { academique: 'Académique', personnel: 'Personnel' };
+---
+<Base titre="Projets" description="Les projets d'Abderrahim Chaa : un CTF, un jeu Roblox, un assistant vocal, une chaîne animée et des projets de BUT Informatique, avec preuves et contributions." page={0}>
+  <Ouverture titre="Projets" anneau={0}><p>Chacun de mes projets part d'une question. Voici ce que j'ai cherché, ce que j'ai construit et ce que je veux apprendre ensuite.</p></Ouverture>
+  <div class="bande projets">
+    <div class="tri" role="group" aria-label="Trier les projets"><button type="button" aria-pressed="true" data-tri="tous">Tous</button><button type="button" aria-pressed="false" data-tri="academique">Académiques</button><button type="button" aria-pressed="false" data-tri="personnel">Personnels</button></div>
+    <div class="fiches">
+      {projets.map(({ id, data: d }, i) => (
+        <a class="fiche" data-type={d.type} href={`/projets/${id}/`}>
+          {d.image ? <Image src={d.image} alt={d.alt!} widths={[480, 900]} sizes="(max-width:900px) 90vw, 36vw" loading={i ? 'lazy' : 'eager'} /> : <Schema nom={d.schema!} />}
+          <div><h2>{d.titre}</h2><p class="question">{d.question}</p><p class="meta">{d.resume}</p><Codes liste={codes(`/projets/${id}/`, d.competences.map((c) => c.vers))} /></div>
+        </a>
+      ))}
+    </div>
+    <h2 class="titre-liste">Les autres projets</h2>
+    <div class="autres">
+      {courts.map(({ id, data: d, Contenu }) => (
+        <details id={id} data-type={d.type}>
+          <summary><b>{d.titre}</b><span>{d.accroche}</span><em>{d.quand}</em></summary>
+          <div class="texte court"><p class="meta">{nomType[d.type]}</p><Codes liste={codes(`/projets/#${id}`)} /><Contenu /></div>
+        </details>
+      ))}
+    </div>
+    <Secret nom="scratch" />
+  </div>
+  <Suite apres={0} />
+  <script>
+    import { chaquePage } from '../../scripts/voyage.js';
+    // Un lien direct vers un projet court le déplie et l'amène à l'écran.
+    const ouvre = () => {
+      const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView(); }
+    };
+    addEventListener('hashchange', ouvre);
+    chaquePage(() => {
+      const boutons = [...document.querySelectorAll<HTMLButtonElement>('.tri button')];
+      boutons.forEach((b) => b.addEventListener('click', () => {
+        boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll<HTMLElement>('.projets [data-type]').forEach((f) => { f.hidden = b.dataset.tri !== 'tous' && f.dataset.type !== b.dataset.tri; });
+      }));
+      ouvre();
+    });
+  </script>
+</Base>

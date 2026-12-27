@@ -1,0 +1,51 @@
+---
+ordre: 3
+titre: JARVIS
+question: Comment créer mon propre assistant intelligent, inspiré de celui d'Iron Man, capable de comprendre mes demandes et d'interagir avec mon ordinateur ?
+resume: Un assistant vocal en Python, avec une IA qui tourne sur mon PC.
+type: personnel
+cadre: Personnel
+periode: Octobre 2026, version 0.2
+equipe: Seul
+role: Conception, développement et tests
+outils: [Python, Ollama, Faster-Whisper, Edge TTS]
+schema: jarvis
+competences:
+  - { texte: Assembler plusieurs services dans une même application }
+  - { texte: Traiter du son et régler un seuil de détection }
+  - { texte: Écrire des tests pour chaque partie du programme }
+suite: Le rendre plus rapide, plus autonome et capable d'exécuter des tâches complexes, tout en fonctionnant localement.
+---
+import Console from '../../components/Console.astro';
+
+## Le point de départ
+
+Je voulais mon propre assistant, sur mon ordinateur, et surtout comprendre ce qui se passe entre le moment où je parle et celui où il répond.
+
+## Ce que j'ai fait
+
+J'ai construit la chaîne étape par étape. D'abord une conversation au clavier avec un modèle installé sur mon PC grâce à Ollama. Ensuite l'écoute au micro, avec Faster-Whisper. Enfin la voix, avec Edge TTS.
+
+J'ai aussi écrit la personnalité de JARVIS : il répond en français, me vouvoie et reste concis. Il a pour consigne de décrire honnêtement ce qu'il sait faire.
+
+<Console label="Échange écrit avec JARVIS" capture="jarvis-console" legende="Un échange écrit, réponse abrégée. Elle vient du modèle installé sur mon PC." texte={`Vous > Explique moi rapidement ce qu'est une équation en mathématiques
+
+JARVIS > Une équation en mathématiques est une affirmation qui exprime l'égalité entre deux expressions […]
+
+Par exemple, l'équation 2x + 3 = 7 indique que, si on remplace x par une valeur, l'expression de gauche doit être égale à 7. En résolvant, on trouve que x = 2.`} />
+
+## Les résultats
+
+Il m'écoute, me comprend et me répond, en général en moins de 10 secondes sur mon portable. L'écoute s'arrête seule après 1,2 seconde de silence. Le projet compte 130 tests.
+
+Il ne commande pas encore mon ordinateur : c'est l'objectif, pas le présent.
+
+## Ce qui a résisté
+
+**Savoir quand j'ai fini de parler.** Le programme mesure le volume du son. Un bruit de fond trop fort prolonge l'écoute, et une voix trop faible passe inaperçue. J'ai donc fixé un seuil et une limite de 8 secondes.
+
+**Rester local.** L'IA tourne sur mon PC, mais la voix passe par un service en ligne. Quand ce service ne répond pas, JARVIS continue par écrit.
+
+## La place de l'IA
+
+Elle est au cœur du projet, et elle m'a aussi aidé à le développer. Je teste chaque étape avant de passer à la suivante.

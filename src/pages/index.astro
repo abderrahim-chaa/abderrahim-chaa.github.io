@@ -1,0 +1,106 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Schema from '../components/Schema.astro';
+import { pages } from '../donnees/pages';
+import portrait from '../assets/portrait.webp';
+import barnabe from '../assets/ctf-barnabe.webp';
+import faucheuse from '../assets/laststop-faucheuse.webp';
+import fixe from '../assets/coffre-fixe.webp';
+import fixePetit from '../assets/coffre-fixe-mobile.webp';
+const large = await getImage({ src: fixe, format: 'webp', quality: 78 });
+const mobile = await getImage({ src: fixePetit, format: 'webp', quality: 74 });
+---
+<Base titre="Abderrahim Chaa" description="Portfolio d'Abderrahim Chaa, étudiant en BUT Informatique à Montpellier. Projets, passions, parcours. Je cherche un stage en cybersécurité et administration systèmes et réseaux du 5 avril au 11 juin 2027." accueil>
+  <script is:inline slot="tete">
+    (function (h) {
+      try {
+        if (!localStorage.getItem('intro-vue') && !matchMedia('(prefers-reduced-motion:reduce)').matches && location.hash !== '#souvenirs') {
+          h.classList.add('attend-intro');
+          setTimeout(function () { h.classList.remove('attend-intro'); }, 5000);
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <div class="scene">
+    <div class="cadre">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset={mobile.src}>
+        <img class="fixe" src={large.src} width={fixe.width} height={fixe.height} alt="" fetchpriority="high">
+      </picture>
+      <canvas id="coffre" aria-hidden="true"></canvas>
+      <div class="identite">
+        <h1>Abderrahim <span>Chaa</span></h1>
+        <p class="devise">Comprendre ce qui existe, explorer ce qui est possible et construire ce que j'imagine.</p>
+        <p class="quoi">Étudiant en 2e année de BUT Informatique à Montpellier, je cherche un <a href="#stage">stage du 5 avril au 11 juin 2027</a> en cybersécurité et administration systèmes et réseaux. <a href="/cv-abderrahim-chaa.pdf" data-astro-reload>Mon CV</a></p>
+      </div>
+      <ul class="anneaux" aria-label="Les cinq anneaux du coffre">
+        {pages.map(({ href, nom, detail }) => <li><a href={href}><b>{nom}</b><span>{detail}</span></a></li>)}
+      </ul>
+      <p class="temps" data-de="0.13" data-a="0.33">L'obscurité intrigue.</p>
+      <p class="temps" data-de="0.37" data-a="0.60">La lumière révèle.</p>
+      <p class="temps" data-de="0.66" data-a="1.01">La curiosité ouvre.</p>
+      <button class="passer bas-scene" type="button">Passer l'introduction</button>
+      <div class="commandes bas-scene">
+        <button class="ouvrir-coffre" type="button" hidden>Ouvrir le coffre</button>
+        <button class="rejouer" type="button">Revoir l'introduction</button>
+      </div>
+      <section class="souvenirs" id="souvenirs" aria-labelledby="titre-souvenirs" hidden>
+        <div class="graves" aria-hidden="true">
+          <svg viewBox="0 0 84 46"><path d="M3 5h14l5 6h12l5-6h42v28H39l-5 6H22l-5-6H3z"/></svg>
+          <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21"/><path d="M4 25h42M25 4v42M10 10c9 9 9 21 0 30M40 10c-9 9-9 21 0 30"/></svg>
+          <svg viewBox="0 0 60 66"><rect x="5" y="3" width="50" height="28" rx="3"/><rect x="5" y="34" width="50" height="28" rx="3"/><rect x="18" y="8" width="24" height="18"/><rect x="18" y="39" width="24" height="18"/><path d="M11 44v8M7.5 48h7"/><circle cx="49" cy="48" r="2.5"/></svg>
+        </div>
+        <div class="mot">
+          <h2 id="titre-souvenirs" tabindex="-1">Vous avez cherché, vous avez trouvé</h2>
+          <p>Un bloc Scratch, un ballon, une console. Trois objets tout simples, et pourtant c'est là que tout a commencé : l'envie de comprendre comment ça marche, puis d'essayer à mon tour.</p>
+          <p>Merci d'avoir pris le temps d'explorer.</p>
+          <p class="signature">Abderrahim</p>
+          <button class="fermer" type="button">Refermer le coffre</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="suite">
+    <section class="moi bande">
+      <figure class="portrait"><Image src={portrait} alt="Portrait d'Abderrahim Chaa, lunettes à monture noire et pull blanc, sur fond sombre" widths={[420, 760, 1086]} sizes="(max-width:900px) 90vw, 38vw" /></figure>
+      <div>
+        <h2>J'entre dans un univers, je cherche ses règles, puis j'essaie de construire le mien.</h2>
+        <p>Tout a commencé au collège avec Scratch. Assembler des blocs, voir lesquels s'emboîtent, comprendre pourquoi ça marche : je n'ai jamais vraiment arrêté.</p>
+        <p>Depuis, je fais la même chose avec les jeux vidéo, le sport, les réseaux et la cybersécurité. J'aime autant comprendre ce qui existe que créer quelque chose qui m'est propre.</p>
+        <p>Je suis curieux, organisé et mature. Mon défaut : je me lance parfois trop vite dans le code. J'apprends à poser ma conception avant.</p>
+        <p><a class="lien" href="/parcours/">Découvrir mon parcours</a></p>
+      </div>
+    </section>
+
+    <section class="choisis bande">
+      <h2>Trois projets pour commencer</h2>
+      <a class="grand" href="/projets/break-the-code/">
+        <Image src={barnabe} alt="Barnabé, un vieux blaireau automate, tient un micro dans la vitrine d'une boutique de jouets" widths={[640, 1300]} sizes="90vw" loading="lazy" />
+        <div><h3>Break the Code</h3><p class="question">Comment rendre l'apprentissage de la cybersécurité ludique, immersif et accessible à travers une compétition ?</p><p class="fait">Un CTF de 42 défis pour une association, en équipe de 5. J'y suis Scrum Master.</p></div>
+      </a>
+      <div class="duo">
+        <a class="moyen" href="/projets/last-stop/">
+          <Image src={faucheuse} alt="La Faucheuse, créature noire au large sourire, agrippée au toit d'un wagon" widths={[480, 900, 1500]} sizes="(max-width:900px) 90vw, 50vw" loading="lazy" />
+          <h3>LAST STOP</h3><p class="question">Comment créer un univers horrifique où plusieurs joueurs doivent coopérer pour survivre ?</p><p class="fait">Mon premier vrai jeu vidéo, et le projet dont je suis le plus fier.</p>
+        </a>
+        <a class="moyen" href="/projets/jarvis/">
+          <Schema nom="jarvis" />
+          <h3>JARVIS</h3><p class="question">Comment créer mon propre assistant intelligent, inspiré de celui d'Iron Man ?</p><p class="fait">Il m'écoute, me comprend et me répond. Prochaine étape : agir sur l'ordinateur.</p>
+        </a>
+      </div>
+      <p class="mention">Barnabé, la mascotte de Break the Code, est une image générée avec l'IA. La créature de LAST STOP est un rendu 3D fait dans Blender. Les captures sont dans les fiches.</p>
+      <p><a class="lien" href="/projets/">Voir tous mes projets</a></p>
+    </section>
+
+    <section class="stage bande" id="stage">
+      <h2>Je cherche un stage du 5 avril au 11 juin 2027</h2>
+      <div>
+        <p>Je veux développer mes compétences en cybersécurité et en administration systèmes et réseaux, avec des missions techniques, autour de Montpellier. À terme, je souhaite diriger des projets dans ce domaine.</p>
+        <p class="actions"><a class="bouton" href="/cv-abderrahim-chaa.pdf" data-astro-reload download>Télécharger mon CV</a><a class="lien" href="/contact/">Me contacter</a></p>
+      </div>
+    </section>
+  </div>
+  <script>import '../scripts/accueil.js';</script>
+</Base>

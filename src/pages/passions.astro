@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Ouverture from '../components/Ouverture.astro';
+import Suite from '../components/Suite.astro';
+import Secret from '../components/Secret.astro';
+import Gravure from '../components/Gravure.astro';
+---
+<Base titre="Passions" description="Jeux vidéo, sport, cybersécurité, cinéma et animés : ce qui fait avancer Abderrahim Chaa." page={1}>
+  <Ouverture titre="Passions" anneau={1}><p>Elles n'ont l'air de rien partager. Pourtant, c'est toujours la même envie : comprendre, progresser, me dépasser.</p></Ouverture>
+  <div class="bande passions">
+    <article class="jeux"><div><h2>Les jeux vidéo</h2><p>Je joue depuis mes 9 ans. J'aime découvrir un univers, comprendre ses mécaniques et imaginer le travail caché derrière. J'y vois aussi une manière d'agrandir ma culture. C'est ce qui m'a donné envie de créer <a class="lien" href="/projets/last-stop/">LAST STOP</a>.</p></div>
+      <Gravure nom="manette" />
+      <ul class="consoles"><li><b>Nintendo DS</b>Bleach, Kung Fu Panda, Orcs and Elves</li><li><b>PS4</b>FIFA 16, Dragon Ball Xenoverse 2, The Crew 2, Uncharted 4</li><li><b>Nintendo Switch</b>La saga Mario</li><li><b>PC</b>Elden Ring, Red Dead Redemption, Final Fantasy, Resident Evil</li></ul></article>
+    <article><Gravure nom="panier" /><div><h2>Le sport</h2><p>Football, kick-boxing, judo, musculation, puis marche et course. Et le basket avec mes amis, depuis le lycée. J'aime progresser, repousser mes limites et voir le résultat de mes efforts.</p></div></article>
+    <article><Gravure nom="bouclier" /><div><h2>La cybersécurité</h2><p>Depuis la première, je cherche à comprendre comment les réseaux fonctionnent, comment un attaquant s'y prend et comment on défend un système. L'éthique compte autant que la technique. C'est devenu <a class="lien" href="/parcours/">mon projet professionnel</a>.</p></div></article>
+    <article class="large"><div><h2>Le cinéma et les animés</h2><p>L'atmosphère de Shingeki no Kyojin, la précision des coffres d'Army of Thieves : j'aime les histoires où une révélation change tout ce que l'on croyait savoir. Le coffre de ce site vient de là.</p></div><Gravure nom="bobine" /></article>
+    <Secret nom="ballon" />
+  </div>
+  <Suite apres={1} />
+</Base>

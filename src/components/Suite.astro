@@ -1,0 +1,11 @@
+---
+// En bas de page : l'anneau suivant. Après le dernier, on revient au coffre.
+import Anneaux from './Anneaux.astro';
+import { pages } from '../donnees/pages';
+interface Props { apres: number }
+const { apres } = Astro.props;
+const p = pages[apres + 1] ?? { href: '/', nom: 'Retour au coffre', detail: 'Revenir aux cinq anneaux' };
+---
+<nav class="a-suivre" aria-label="Page suivante">
+  <a href={p.href}><Anneaux anneau={apres + 1} /><span>À suivre</span><div><b>{p.nom}</b><em>{p.detail}</em></div></a>
+</nav>
