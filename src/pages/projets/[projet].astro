@@ -14,7 +14,7 @@ const { Content, headings } = await render(p);
 const reperes = [...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, texte: h.text })), { id: 'competences-travaillees', texte: 'Les compétences travaillées' }, { id: 'ensuite', texte: 'Ce que je veux apprendre ensuite' }];
 const n = suivant.data;
 ---
-<Base titre={d.titre} description={`${d.question} ${d.resume}`} page={0}>
+<Base titre={d.titre} description={`${d.question} ${d.resume}`} page={0} partage={{ image: `/partage/${p.id}.jpg`, alt: d.alt ?? `Le projet ${d.titre}, par Abderrahim Chaa` }}>
   <article>
     <div class:list={['affiche', { dessin: !d.image || d.aCote }]}>
       {d.image && !d.aCote && <Image src={d.image} alt={d.alt!} widths={[760, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />}

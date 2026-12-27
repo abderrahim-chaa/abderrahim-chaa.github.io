@@ -82,3 +82,13 @@ test('aucune image inutilisée dans les sources', () => {
   const src = fs.readdirSync('src', { recursive: true }).filter((f) => /\.(astro|mdx|ts)$/.test(f)).map((f) => fs.readFileSync(path.join('src', f), 'utf8')).join();
   for (const f of fs.readdirSync('src/assets')) assert.ok(src.includes(f.replace('.webp', '')), f);
 });
+
+test('chaque page a son image de partage, et chaque grand projet a la sienne', () => {
+  const vues = new Set();
+  for (const [url, h] of toutes()) {
+    const image = h.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(image && fs.existsSync(path.join(D, new URL(image).pathname)), `image de partage de ${url}`);
+    if (/^\/projets\/./.test(url)) { assert.ok(!vues.has(image) && !image.endsWith('/partage.jpg'), `image propre à ${url}`); vues.add(image); }
+  }
+  assert.equal(vues.size, 6);
+});
