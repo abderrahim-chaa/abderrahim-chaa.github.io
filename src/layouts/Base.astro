@@ -1,14 +1,15 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import Anneaux from '../components/Anneaux.astro';
 import '../styles/global.css';
 interface Props { titre: string; description: string; page?: number; accueil?: boolean; noindex?: boolean }
 const { titre, description, page = -1, accueil = false, noindex = false } = Astro.props;
 const menu = [
-  ['/projets/', 'Projets'],
-  ['/passions/', 'Passions'],
-  ['/parcours/', 'Parcours et CV'],
-  ['/portfolio-apprentissage/', "Portfolio d'apprentissage"],
-  ['/contact/', 'Contact'],
+  ['/projets/', 'Projets', "Ce que j'ai construit"],
+  ['/passions/', 'Passions', 'Ce qui me fait avancer'],
+  ['/parcours/', 'Parcours et CV', "D'où je viens, où je vais"],
+  ['/portfolio-apprentissage/', "Portfolio d'apprentissage", 'Mes compétences, avec preuves'],
+  ['/contact/', 'Contact', "M'écrire"],
 ];
 const complet = accueil ? titre : `${titre}, Abderrahim Chaa`;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -47,7 +48,8 @@ const partage = new URL('/partage.jpg', Astro.site);
     <a class="marque" href="/">Abderrahim Chaa</a>
     <button class="ouvre-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principal">
-      {menu.map(([href, nom], i) => <a href={href} aria-current={i === page ? (Astro.url.pathname === href ? 'page' : 'true') : undefined}>{nom}</a>)}
+      <Anneaux anneau={page} classe="cadran" />
+      {menu.map(([href, nom, detail], i) => <a href={href} aria-current={i === page ? (Astro.url.pathname === href ? 'page' : 'true') : undefined}>{nom}<small>{detail}</small></a>)}
     </nav>
     <button class="son" type="button" aria-label="Écouter la musique du site" hidden><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 5v6M6 2v12M10 4v8M14 1v14M18 6v4"/></svg><span>Écouter</span></button>
   </header>

@@ -1,9 +1,9 @@
 ---
-interface Props { anneau: number }
-const { anneau } = Astro.props;
+interface Props { anneau: number; classe?: string }
+const { anneau, classe = 'arc' } = Astro.props;
 const rayons = [190, 158, 128, 100, 74];
 ---
-<div class="arc" aria-hidden="true">
+<div class={classe} aria-hidden="true">
   <svg viewBox="0 0 400 400">
     {rayons.map((r, i) => (
       <g class={i === anneau ? 'vif' : undefined}>

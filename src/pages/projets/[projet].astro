@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Reperes from '../../components/Reperes.astro';
 import Schema from '../../components/Schema.astro';
 export async function getStaticPaths() {
   const liste = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
@@ -9,7 +10,9 @@ export async function getStaticPaths() {
 }
 const { p, suivant } = Astro.props;
 const d = p.data;
-const { Content } = await render(p);
+const { Content, headings } = await render(p);
+const reperes = [...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, texte: h.text })), { id: 'competences-travaillees', texte: 'Les compétences travaillées' }, { id: 'ensuite', texte: 'Ce que je veux apprendre ensuite' }];
+const n = suivant.data;
 ---
 <Base titre={d.titre} description={`${d.question} ${d.resume}`} page={0}>
   <article>
@@ -20,6 +23,7 @@ const { Content } = await render(p);
       {d.image && d.aCote && <Image class="a-cote" src={d.image} alt={d.alt!} widths={[480, 800, 1200]} sizes="(max-width:900px) 90vw, 40vw" loading="eager" />}
     </div>
     <div class="bande lecture">
+      <div class="marge">
       <dl class="resume">
         <div><dt>Type</dt><dd>{d.cadre}</dd></div>
         <div><dt>Période</dt><dd>{d.periode}</dd></div>
@@ -27,14 +31,21 @@ const { Content } = await render(p);
         <div><dt>Mon rôle</dt><dd>{d.role}</dd></div>
         <div><dt>Outils</dt><dd>{d.outils.join(', ')}</dd></div>
       </dl>
+      <Reperes liste={reperes} titre="Dans cette fiche" />
+      </div>
       <div class="texte">
         <Content />
-        <h2>Les compétences travaillées</h2>
+        <h2 id="competences-travaillees">Les compétences travaillées</h2>
         <ul class="acquis">{d.competences.map((c) => <li>{c.texte}{c.vers && <> <a class="lien" href={`/portfolio-apprentissage/#${c.vers}`}>Voir l'apprentissage<span class="invisible"> : {c.texte}</span></a></>}</li>)}</ul>
-        <h2>Ce que je veux apprendre ensuite</h2>
+        <h2 id="ensuite">Ce que je veux apprendre ensuite</h2>
         <p>{d.suite}</p>
       </div>
     </div>
-    <p class="bande suivant"><span>Projet suivant</span><a href={`/projets/${suivant.id}/`}>{suivant.data.titre}</a></p>
+    <nav class="suivant" aria-label="Projet suivant">
+      <a class="bande" href={`/projets/${suivant.id}/`}>
+        <div><span>Projet suivant</span><b>{n.titre}</b><p>{n.question}</p></div>
+        {n.image ? <Image src={n.image} alt="" widths={[480, 900, 1200]} sizes="(max-width:900px) 90vw, 46vw" loading="lazy" /> : <Schema nom={n.schema!} />}
+      </a>
+    </nav>
   </article>
 </Base>

@@ -1,6 +1,8 @@
 // Commun à toutes les pages : menu, en-tête, objets cachés, images, musique.
 import { chaquePage, surPose } from './voyage.js';
 import * as mecanique from './mecanique.js';
+import { lecture } from './lecture.js';
+import { graver } from './graver.js';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let tete, bouton, avis, touche;
@@ -9,6 +11,8 @@ function menu(ouvert) {
   tete.classList.toggle('ouvert', ouvert);
   bouton.setAttribute('aria-expanded', String(ouvert));
   bouton.textContent = ouvert ? 'Fermer' : 'Menu';
+  document.documentElement.classList.toggle('menu-ouvert', ouvert);
+  $$('main,.pied').forEach((e) => { e.inert = ouvert; });
 }
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && tete.classList.contains('ouvert')) { menu(false); bouton.focus(); }
@@ -121,6 +125,7 @@ function arreter() { voulu = joue = false; son?.couper(); montrer(); setTimeout(
 const audible = !!(window.AudioContext || window.webkitAudioContext);
 // Une page vient d'arriver : l'en-tête et le contenu sont neufs, la musique et les écouteurs globaux restent.
 chaquePage(() => {
+  lecture(); graver();
   tete = $('.tete'); bouton = $('.ouvre-menu'); avis = $('.trouve'); touche = $('.son');
   bouton.addEventListener('click', () => menu(!tete.classList.contains('ouvert')));
   touche.addEventListener('click', () => {

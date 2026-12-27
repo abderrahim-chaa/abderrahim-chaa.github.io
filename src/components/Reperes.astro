@@ -1,0 +1,9 @@
+---
+// Le sommaire d'une longue page. Sur ordinateur, il suit la lecture dans la marge ; sur téléphone, il tient dans une barre qui se déplie.
+interface Props { liste: { id: string; texte: string; groupe?: boolean }[]; titre: string; mobile?: boolean }
+const { liste, titre, mobile = false } = Astro.props;
+---
+<nav class:list={['reperes', { mobile }]} aria-label={titre}>
+  <button type="button" aria-expanded="false"><b>{titre}</b><span class="invisible"> : ouvrir le sommaire</span><i aria-hidden="true"></i></button>
+  <ul>{liste.map((l) => <li class={l.groupe ? 'groupe' : undefined}><a href={`#${l.id}`}>{l.texte}</a></li>)}</ul>
+</nav>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ouverture from '../components/Ouverture.astro';
+import Reperes from '../components/Reperes.astro';
 import Suite from '../components/Suite.astro';
 import { competences } from '../donnees/apprentissage';
 const ancre = (nom: string) => nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -9,9 +10,10 @@ const ancre = (nom: string) => nom.toLowerCase().normalize('NFD').replace(/[\u03
   <Ouverture titre="Portfolio d'apprentissage" anneau={3}><p>Trois compétences du parcours IAMSI, au niveau 2. Pour chaque apprentissage : comment je l'ai travaillé, une trace, et où j'en suis.</p></Ouverture>
   <div class="bande competences">
     <nav class="sommaire" aria-label="Compétences">{competences.map((c) => <a href={`#${ancre(c.nom)}`}>{c.nom}</a>)}</nav>
+    <Reperes mobile titre="Dans cette page" liste={competences.flatMap((c) => [{ id: ancre(c.nom), texte: c.nom, groupe: true }, ...c.elements.map((e) => ({ id: e.id, texte: e.titre }))])} />
     {competences.map((c) => (
       <section id={ancre(c.nom)}>
-        <div class="chapeau"><h2>{c.nom}</h2><p>{c.resume}</p></div>
+        <div class="chapeau"><h2>{c.nom}</h2><p>{c.resume}</p><Reperes titre={`Apprentissages de ${c.nom}`} liste={c.elements.map((e) => ({ id: e.id, texte: e.titre }))} /></div>
         <div>
           {c.elements.map((e) => (
             <article id={e.id} class="apprentissage">

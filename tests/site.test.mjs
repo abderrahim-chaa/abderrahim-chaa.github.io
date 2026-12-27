@@ -30,7 +30,7 @@ test('chaque lien et chaque ancre interne mène quelque part', () => {
     const u = new URL(href, 'http://x' + url);
     if (/\.\w+$/.test(u.pathname)) { assert.ok(fs.existsSync(path.join(D, u.pathname)), `${url} : ${href}`); continue; }
     assert.ok(ids[u.pathname], `${url} : page inconnue ${href}`);
-    if (u.hash) assert.ok(ids[u.pathname].has(u.hash.slice(1)), `${url} : ancre inconnue ${href}`);
+    if (u.hash) assert.ok(ids[u.pathname].has(decodeURIComponent(u.hash.slice(1))), `${url} : ancre inconnue ${href}`);
   }
 });
 
