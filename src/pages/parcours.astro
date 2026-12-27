@@ -3,24 +3,57 @@ import Base from '../layouts/Base.astro';
 import Ouverture from '../components/Ouverture.astro';
 import Suite from '../components/Suite.astro';
 ---
-<Base titre="Parcours et CV" description="Formation, expériences et projet professionnel d'Abderrahim Chaa, étudiant en BUT Informatique. CV en PDF à télécharger." page={2}>
-  <Ouverture titre="Parcours et CV" anneau={2}><p>De mes premiers blocs Scratch à la gestion de projets en cybersécurité.</p><p class="actions"><a class="bouton" href="/cv-abderrahim-chaa.pdf" data-astro-reload download>Télécharger mon CV</a><a class="lien" href="/cv-abderrahim-chaa.pdf" data-astro-reload>Le lire en ligne</a></p></Ouverture>
+<Base titre="Parcours et CV" description="Présentation d'Abderrahim Chaa, étudiant en BUT Informatique : biographie, centres d'intérêt, formation et projet professionnel. CV en PDF à télécharger." page={2}>
+  <Ouverture titre="Parcours et CV" anneau={2}><p>Qui je suis, d'où je viens et ce que je veux faire après le BUT.</p><p class="actions"><a class="bouton" href="/cv-abderrahim-chaa.pdf" data-astro-reload download>Télécharger mon CV</a><a class="lien" href="/cv-abderrahim-chaa.pdf" data-astro-reload>Le lire en ligne</a></p></Ouverture>
   <div class="bande">
-    <ol class="ligne">
-      <li><span>Collège</span><div><h2>Scratch, le déclic</h2><p>Je découvre l'algorithmique et la façon dont les éléments s'assemblent.</p></div></li>
-      <li><span>2022</span><div><h2>Stage de 3e à la mairie de Nîmes</h2><p>Demandes administratives et gestion de données.</p></div></li>
-      <li><span>Lycée</span><div><h2>Bac général, spécialités NSI et Mathématiques</h2><p>Mention Assez Bien. Mes <a class="lien" href="/projets/#projets-du-lycee">premiers programmes en Python</a>.</p></div></li>
-      <li><span>Pendant ce temps</span><div><h2>Serveurs GTA RP et bots Discord</h2><p>Lua, JavaScript et Python, avec une équipe à coordonner, des tâches suivies sur Trello et des mises à jour à livrer aux joueurs.</p></div></li>
-      <li><span>Depuis 2025</span><div><h2>BUT Informatique, parcours IAMSI</h2><p>IUT de Montpellier-Sète. Programmation, bases de données, systèmes, réseaux et gestion de projet.</p></div></li>
-      <li class="futur"><span>Avril à juin 2027</span><div><h2>Stage recherché</h2><p>Du 5 avril au 11 juin 2027. Cybersécurité, administration systèmes et réseaux, autour de Montpellier.</p></div></li>
-      <li class="futur"><span>Septembre 2027</span><div><h2>Alternance envisagée</h2><p>Pour ma troisième année de BUT.</p></div></li>
-    </ol>
-    <section class="projet-pro">
-      <h2>Mon projet professionnel</h2>
+    <section class="projet-pro presentation" id="qui-je-suis">
+      <h2>Qui je suis</h2>
       <div>
-        <p>Je veux devenir <strong>chef de projet en cybersécurité</strong>, puis évoluer vers le management des systèmes d'information.</p>
-        <p>Au départ, j'envisageais le métier d'analyste SOC, qui surveille et défend les systèmes. Aujourd'hui, je vise la gestion de projet dans ce même domaine.</p>
-        <p>Je veux d'abord consolider mes bases techniques : c'est le sens du stage que je cherche, puis de l'alternance.</p>
+        <p>Je m'appelle Abderrahim Chaa. J'étudie l'informatique à Montpellier et je me dirige vers la cybersécurité.</p>
+        <p>Je suis né en Algérie, où j'ai passé mes trois premières années. J'ai ensuite vécu un an au Canada, avant d'arriver en France. Je suis français, algérien et canadien.</p>
+        <p>Enfant, j'aimais le vélo, les films et les histoires. J'en inventais avec mes jouets, puis j'ai écrit des livres. Cette envie me vient de mon père, qui écrit par passion.</p>
+        <p>Plus tard, c'est sur GTA 5 RP que j'ai le plus développé mon imagination. Dans ce jeu de rôle en ligne, chacun invente son personnage. C'est le jeu auquel j'ai consacré le plus de temps. J'y ai créé des scènes, noué des liens, puis monté mes propres serveurs, qui ont réuni plusieurs milliers de personnes. J'y ai appris à gérer une équipe et une communauté, et à développer en Lua, un langage que je ne maîtrise plus aujourd'hui.</p>
+      </div>
+    </section>
+    <section class="projet-pro">
+      <h2>Mon caractère, mes valeurs</h2>
+      <div>
+        <p>Je suis curieux, organisé et mature. Le respect est l'une de mes valeurs primordiales.</p>
+        <p>Je suis de nature calme et posée, patient et à l'écoute. Au fil des années, j'ai développé mon esprit d'équipe, ma capacité d'adaptation, ma rigueur et mon autonomie.</p>
+        <p>Mon défaut : je me lance parfois trop vite dans le code. J'apprends à poser ma conception avant.</p>
+      </div>
+    </section>
+    <section class="projet-pro">
+      <h2>Mes centres d'intérêt</h2>
+      <div>
+        <ul class="consoles outils methode">
+          <li><b>Technologies</b><p>L'informatique, la cybersécurité, les nouvelles technologies et, de plus en plus, l'intelligence artificielle.</p></li>
+          <li><b>Culture</b><p>Les jeux vidéo, les films et les séries, les mangas, la musique et les voyages.</p></li>
+          <li><b>Sport</b><p>Le basket, par passion. J'ai aussi pratiqué le taekwondo, le judo, le kick-boxing, la natation et la musculation. J'aime le MMA, sans en avoir jamais fait.</p></li>
+        </ul>
+        <p class="vers"><a class="lien" href="/passions/">Découvrir mes passions</a></p>
+      </div>
+    </section>
+    <section class="formation">
+      <h2>Ma formation et mes expériences</h2>
+      <ol class="ligne">
+      <li><span>Collège</span><div><h3>Scratch, le déclic</h3><p>Je découvre l'algorithmique et la façon dont les éléments s'assemblent.</p></div></li>
+      <li><span>2022</span><div><h3>Stage de 3e à la mairie de Nîmes</h3><p>Demandes administratives et gestion de données.</p></div></li>
+      <li><span>Lycée</span><div><h3>Bac général, spécialités NSI et Mathématiques</h3><p>Mention Assez Bien. Mes <a class="lien" href="/projets/#projets-du-lycee">premiers programmes en Python</a>.</p></div></li>
+      <li><span>Pendant ce temps</span><div><h3>Serveurs GTA RP et bots Discord</h3><p>Lua, JavaScript et Python, avec une équipe à coordonner, des tâches suivies sur Trello et des mises à jour à livrer aux joueurs.</p></div></li>
+      <li><span>Depuis 2025</span><div><h3>BUT Informatique, parcours IAMSI</h3><p>IUT de Montpellier-Sète. Programmation, bases de données, systèmes, réseaux et gestion de projet.</p></div></li>
+      <li class="futur"><span>Avril à juin 2027</span><div><h3>Stage recherché</h3><p>Du 5 avril au 11 juin 2027. Cybersécurité, administration systèmes et réseaux, autour de Montpellier.</p></div></li>
+      <li class="futur"><span>Septembre 2027</span><div><h3>Alternance envisagée</h3><p>Pour ma troisième année de BUT.</p></div></li>
+      <li class="futur"><span>Après le BUT</span><div><h3>Master</h3><p>En cybersécurité, ou à l'IAE de Montpellier.</p></div></li>
+    </ol>
+    </section>
+    <section class="projet-pro">
+      <h2>Mon projet professionnel après le BUT</h2>
+      <div>
+        <p>Après le BUT, je souhaite poursuivre en <strong>master</strong>, en cybersécurité ou à l'IAE de Montpellier.</p>
+        <p>À long terme, je veux devenir <strong>chef de projet en cybersécurité</strong>, ou plus largement en informatique, puis évoluer vers le management des systèmes d'information.</p>
+        <p>Je sais que je passerai d'abord par des postes techniques en cybersécurité. Le stage que je cherche, puis l'alternance, doivent me donner ces bases.</p>
+        <p>Au départ, j'envisageais le métier d'analyste SOC, qui surveille et défend les systèmes. Je vise aujourd'hui la gestion de projet dans ce même domaine.</p>
       </div>
     </section>
     <section class="projet-pro">

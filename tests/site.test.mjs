@@ -53,7 +53,7 @@ test("rien n'est chargé depuis un autre site", () => {
 test('chaque grande fiche a ses parties et une preuve légendée', () => {
   for (const p of pages.filter((p) => p.startsWith('projets/'))) {
     const t = texte(lire(p));
-    for (const titre of ['Le point de départ', "Ce que j'ai fait", 'Les résultats', 'Ce qui a résisté', "La place de l'IA", 'Les compétences travaillées', 'Ce que je veux apprendre ensuite']) assert.ok(t.includes(titre), `${p} : ${titre}`);
+    for (const titre of ['Le point de départ', "Ce que j'ai fait", 'Les résultats', 'Ce qui a résisté', "La place de l'IA", "Ce que j'ai appris", 'Les compétences travaillées', 'Ce que je veux apprendre ensuite']) assert.ok(t.includes(titre), `${p} : ${titre}`);
     assert.ok(/<figure[\s\S]*?<figcaption/.test(lire(p)), `${p} : preuve`);
   }
 });

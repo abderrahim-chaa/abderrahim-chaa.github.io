@@ -133,7 +133,7 @@ figcaption{color:var(--acier-clair);font-size:.95rem;margin-top:.9rem}
 .large{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,6vw,6rem);align-items:center}.large p{font-size:1.3rem;line-height:1.55;color:var(--ivoire);max-width:60ch}
 .ligne{list-style:none;margin:0;padding:0}
 .ligne li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(1rem,4vw,4rem);padding:1.7rem 0;border-top:1px solid var(--filet)}
-.ligne span{color:var(--acier-clair)}.ligne h2{font-size:clamp(1.4rem,2.1vw,1.95rem);margin-bottom:.4rem}.ligne p{margin:0;color:var(--ivoire-doux);max-width:60ch}
+.ligne span{color:var(--acier-clair)}.ligne h3{font-size:clamp(1.4rem,2.1vw,1.95rem);margin-bottom:.4rem}.ligne p{margin:0;color:var(--ivoire-doux);max-width:60ch}
 .ligne .futur{border-color:#5b4a32}.ligne .futur span{color:var(--ambre-clair)}
 .joindre{padding-bottom:7rem}.joindre a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:baseline;gap:1rem;text-decoration:none;padding:1.7rem 0;border-top:1px solid var(--filet);transition:border-color .3s}
 .joindre span{color:var(--acier-clair)}.joindre b{font-size:clamp(1.15rem,2.4vw,2rem);font-weight:400;line-height:1.25;overflow-wrap:anywhere;transition:color .3s}
@@ -344,3 +344,6 @@ html:not(.js) .copier{display:none}
 .grand img{object-position:50% 12%}
 .affiche:not(.dessin)::after{background:linear-gradient(90deg,rgb(11 16 24/.72),rgb(11 16 24/.35) 30%,transparent 52%),linear-gradient(180deg,rgb(11 16 24/.55),rgb(11 16 24/.1) 35%,var(--abysse) 92%)}
 @media (max-width:900px){.affiche:not(.dessin){min-height:0;--vue:clamp(15rem,58vw,30rem)}.affiche:not(.dessin) img{height:var(--vue);inset:0 0 auto}.affiche:not(.dessin)::after{inset:0 0 auto;height:calc(var(--vue) + 2px);background:linear-gradient(180deg,rgb(11 16 24/.6),transparent 35%,transparent 60%,var(--abysse))}.affiche:not(.dessin)>div{padding-top:calc(var(--vue) + .6rem)}}
+
+/* parcours : présentation, puis formation */
+.presentation{border-top:0;padding-top:0}.formation{padding:clamp(2.5rem,5vw,4rem) 0 0;border-top:1px solid var(--filet)}.formation>h2{font-size:clamp(1.6rem,2.4vw,2.2rem);margin-bottom:1.6rem}.projet-pro .methode p,.projet-pro .vers{font-size:inherit;color:var(--ivoire-doux)}.projet-pro .vers{margin:1.6rem 0 0}
