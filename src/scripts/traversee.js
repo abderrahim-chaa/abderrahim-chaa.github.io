@@ -2,7 +2,7 @@
 // En arrière dans le menu, le mouvement s'inverse. Une seule toile, dessinée le temps du passage puis retirée.
 const RAYONS = [190, 158, 128, 100, 74], TOUR = Math.PI * 2;
 const ACIER = '#2f3b47', AMBRE = '#C99B5E';
-let toile = null, x, anneaux = [], lueur = null, tic = 0, but = null, fin = null;
+let toile = null, large = 0, haut = 0, x, anneaux = [], lueur = null, tic = 0, but = null, fin = null;
 const mel = (a, b, u) => a + (b - a) * u;
 const file = (u) => u ** 2.3;            // on accélère vers l'anneau
 const pose = (u) => 1 - (1 - u) ** 2.8;  // on ralentit en arrivant
@@ -11,7 +11,8 @@ function ouvrir() {
   if (toile) return;
   const d = Math.min(devicePixelRatio || 1, 2);
   toile = document.createElement('canvas'); toile.className = 'traversee'; toile.setAttribute('aria-hidden', 'true');
-  toile.width = innerWidth * d; toile.height = innerHeight * d;
+  large = innerWidth; haut = innerHeight;
+  toile.width = large * d; toile.height = haut * d; toile.style.height = `${haut}px`;
   x = toile.getContext('2d'); x.scale(d, d);
   document.documentElement.append(toile); // hors de <body>, qui sera remplacé
   tic = requestAnimationFrame(image);
@@ -39,14 +40,14 @@ function tracer(a, maintenant) {
   x.restore();
 }
 function image(maintenant) {
-  x.clearRect(0, 0, innerWidth, innerHeight);
+  x.clearRect(0, 0, large, haut);
   if (lueur) {
     const u = (maintenant - lueur) / 900;
     if (u >= 1) lueur = null;
     else if (u > 0) {
       const m = milieu(), r = Math.max(innerWidth, innerHeight) * mel(.12, .5, u), g = x.createRadialGradient(m.x, m.y, 0, m.x, m.y, r), f = Math.sin(u * Math.PI);
       g.addColorStop(0, `rgb(201 155 94 / ${(.2 * f).toFixed(3)})`); g.addColorStop(.4, `rgb(201 155 94 / ${(.07 * f).toFixed(3)})`); g.addColorStop(1, 'rgb(201 155 94 / 0)');
-      x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, innerWidth, innerHeight);
+      x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, large, haut);
     }
   }
   for (const a of anneaux) tracer(a, maintenant);
@@ -73,7 +74,7 @@ export function partir({ de, vif, sens }) {
 }
 // La page suivante est là. « vers » donne la place de ses anneaux ; sans elle, les anciens finissent seulement leur course.
 export function arriver({ vers, vif, sens, pose: posee }) {
-  if (!toile) return;
+  if (!toile) { posee(); return; } // passage arrêté en route : la page montre ses anneaux tout de suite
   const t = performance.now(), m = milieu(), b = vers?.();
   if (b) {
     but = vers;
@@ -84,4 +85,5 @@ export function arriver({ vers, vif, sens, pose: posee }) {
   }
   fin = posee;
 }
-addEventListener('resize', () => { if (toile) { const f = fin; arreter(); f?.(); } });
+// La barre d'adresse d'un téléphone change la hauteur, pas la largeur : on continue.
+addEventListener('resize', () => { if (toile && innerWidth !== large) { const f = fin; arreter(); f?.(); } });

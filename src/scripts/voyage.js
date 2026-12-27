@@ -116,6 +116,8 @@ document.addEventListener('astro:before-preparation', (e) => {
   const charger = e.loader, de = preparer(e);
   e.loader = async () => { await Promise.all([charger(), partir(e, de)]); };
 });
+// Le navigateur abandonne son propre fondu si la fenêtre change de taille. Le site ne s'en sert pas : rien à signaler.
+document.addEventListener('astro:before-swap', (e) => { e.viewTransition?.ready?.catch(() => {}); });
 // Les autres scripts préparent d'abord leur page, puis l'anneau y arrive.
 document.addEventListener('astro:after-swap', () => { html.classList.add('js'); queueMicrotask(arriver); });
 addEventListener('pageshow', (e) => { if (e.persisted) { range(); traversee.arreter(); image.ranger(); html.classList.remove('part', 'arrive', 'voyage', 'image'); } });
