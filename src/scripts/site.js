@@ -148,7 +148,9 @@ export function ambiance(change) {
   Object.assign(etat, change); if (joue) son.ambiance(etat);
 }
 // Les bruits mécaniques sont plus discrets quand la musique est coupée. La lumière, elle, ne suit que la musique.
-export function bruit(nom, volume, vitesse) {
-  if (mecanique.bruit(nom, volume, vitesse, joue) && joue && nom === 'ouverture') son.effacer();
+export function bruit(nom, volume, vitesse, depuis) {
+  const taire = mecanique.bruit(nom, volume, vitesse, joue, depuis);
+  if (taire && joue && nom === 'ouverture') son.effacer();
+  return taire;
 }
 export const lumiere = () => (joue ? son.energie() : 0);

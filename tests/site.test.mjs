@@ -75,7 +75,7 @@ test('typographie : les signes doubles ne partent pas à la ligne, le code reste
 test('chaque page propose la suite, et la musique reste coupée au départ', () => {
   for (const p of ['projets', 'passions', 'parcours', 'portfolio-apprentissage', 'contact']) assert.match(lire(p), /class="a-suivre"/, p);
   for (const [url, h] of toutes()) { assert.match(h, /<button class="son"[^>]* hidden/, url); assert.doesNotMatch(h, /<audio|\.mp3/, url); }
-  assert.equal(fs.readdirSync(path.join(D, '_astro')).filter((f) => f.endsWith('.mp3')).length, 8);
+  assert.equal(fs.readdirSync(path.join(D, '_astro')).filter((f) => f.endsWith('.mp3')).length, 9);
 });
 
 test('aucune image inutilisée dans les sources', () => {

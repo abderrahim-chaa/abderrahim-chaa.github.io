@@ -17,7 +17,7 @@ function accueil() {
   const liens = $$('.anneaux a'), secret = $('.souvenirs'), ouvrir = $('.ouvrir-coffre');
   const quitte = new AbortController(), { signal } = quitte;
   const ecoute = (cible, type, f, o = {}) => cible.addEventListener(type, f, { signal, ...o });
-  let occupe = false, p = 0, intro = 0, actif = -1, ouvert = false, cran = 0;
+  let occupe = false, p = 0, intro = 0, actif = -1, ouvert = false, cran = 0, taire = null;
 
   if (coffre) { $('#coffre').replaceWith(toile); toile.style.cursor = ''; coffre.remettre(); coffre.taille(); coffre.reprise(); corps.classList.add('coffre-pret'); }
   else toile = $('#coffre');
@@ -70,20 +70,22 @@ function accueil() {
   defile();
 
   function finIntro() {
-    cancelAnimationFrame(intro);
+    cancelAnimationFrame(intro); taire?.(); taire = null;
     corps.classList.remove('en-intro'); html.classList.remove('attend-intro');
     if (coffre) coffre.et.intro = 1;
     try { localStorage.setItem('intro-vue', '1'); } catch {}
   }
   function joueIntro() {
     if (!coffre || reduit) return finIntro();
-    scrollTo(0, 0); corps.classList.add('en-intro'); html.classList.remove('attend-intro');
+    finIntro(); scrollTo(0, 0); corps.classList.add('en-intro'); html.classList.remove('attend-intro');
     coffre.et.intro = 0;
     const t0 = performance.now();
     const pas = (t) => {
       const x = Math.min(1, Math.max(0, (t - t0) / 3600));
       coffre.et.intro = x;
-      if (x < 1) intro = requestAnimationFrame(pas); else finIntro();
+      // Le son des anneaux part dès qu'il le peut, calé sur l'image. À la première visite, il attend un clic ou une touche : règle des navigateurs.
+      if (!taire && x < 0.9) taire = bruit('anneaux', 0.9, 1, x * 3.6) || null;
+      if (x < 1) intro = requestAnimationFrame(pas); else { taire = null; finIntro(); } // arrivée au bout : l'enclenchement résonne
     };
     intro = requestAnimationFrame(pas);
   }
@@ -92,6 +94,7 @@ function accueil() {
   const interrompt = () => corps.classList.contains('en-intro') && finIntro();
   ecoute(window, 'wheel', interrompt, { passive: true });
   ecoute(window, 'touchmove', interrompt, { passive: true });
+  ecoute(document, 'visibilitychange', () => document.hidden && interrompt());
 
   ecoute(cadre, 'pointermove', (e) => {
     if (!coffre || occupe || e.pointerType === 'touch' || corps.classList.contains('en-souvenir')) return;
@@ -130,7 +133,7 @@ function accueil() {
     if (coffre) coffre.et.ouv = 0;
   });
   document.addEventListener('astro:before-swap', () => {
-    cancelAnimationFrame(intro); quitte.abort(); voyage.depart = voyage.arrivee = null; coffre?.pause();
+    cancelAnimationFrame(intro); taire?.(); quitte.abort(); voyage.depart = voyage.arrivee = null; coffre?.pause();
   }, { once: true });
 
   const direct = location.hash === '#souvenirs' && reunis;
