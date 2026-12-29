@@ -17,7 +17,7 @@ main:focus,h1:focus{outline:none}
 .evite{position:fixed;left:1rem;top:-5rem;z-index:30;background:var(--ambre);color:var(--abysse);padding:.6rem 1rem}
 .evite:focus{top:1rem}
 
-.tete{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.15rem var(--marge);transition:background .4s}
+.tete{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(.45rem,2.6vh,1.15rem) var(--marge);transition:background .4s}
 .tete::before{content:"";position:absolute;inset:0 0 -2.5rem;z-index:-1;background:linear-gradient(rgb(11 16 24 / .92) 35%,transparent);pointer-events:none}
 .tete.pose{background:var(--abysse)}.tete.pose::before{display:none}
 .marque{font-family:Marcellus,serif;font-size:1.2rem;padding:.55rem 0;text-decoration:none;transition:opacity .4s}
@@ -37,19 +37,20 @@ main:focus,h1:focus{outline:none}
 .scene{height:420vh}
 .cadre{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(60% 70% at 50% 52%,#141b25 0,#0B1018 72%)}
 #coffre{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.identite{position:absolute;left:var(--marge);bottom:clamp(2.5rem,9vh,6rem);width:min(23rem,27vw);transition:opacity .5s}
-.identite h1{font-size:clamp(2.7rem,4.5vw,4.6rem);line-height:.98;margin-bottom:1.4rem}
+/* Les tailles suivent la dimension qui manque, largeur ou hauteur ; les colonnes s'arrêtent avant les roues du coffre (--h : sa hauteur). */
+.identite{position:absolute;left:var(--marge);bottom:var(--bas);width:clamp(var(--col-min),50vw - var(--marge) - var(--h)*.5 - .4rem,23rem);transition:opacity .5s}
+.identite h1{font-size:clamp(2.1rem,min(4.5vw,9.5vh),4.6rem);line-height:.98;margin-bottom:clamp(.5rem,3.1vh,1.4rem)}
 .identite h1 span{display:block}
-.devise{font-size:1.16rem;line-height:1.5;color:var(--ivoire)}
-.quoi{font-size:.98rem;color:var(--ivoire-doux);margin:0}
+.devise{font-size:clamp(1rem,2.7vh,1.16rem);line-height:1.45;color:var(--ivoire);margin-bottom:clamp(.55rem,2.6vh,1.15rem)}
+.quoi{font-size:clamp(.875rem,2.3vh,.98rem);line-height:clamp(1.28rem,3.6vh,1.62rem);color:var(--ivoire-doux);margin:0}
 .quoi a{color:var(--ambre-clair);text-underline-offset:.25em;text-decoration-thickness:1px}
-.anneaux{position:absolute;right:var(--marge);bottom:clamp(2.5rem,9vh,6rem);list-style:none;margin:0;padding:0;width:min(15.5rem,20vw);transition:opacity .5s}
-.anneaux a{display:block;text-decoration:none;padding:.72rem 0;border-top:1px solid var(--filet);transition:border-color .3s,padding-left .5s var(--sortie)}
-.anneaux b{display:block;font:400 1.32rem/1.25 Marcellus,serif}
-.anneaux span{font-size:.9rem;color:var(--acier-clair)}
+.anneaux{position:absolute;right:var(--marge);bottom:var(--bas);list-style:none;margin:0;padding:0;width:clamp(12.6rem,50vw - var(--marge) - var(--h)*.5,15.5rem);transition:opacity .5s}
+.anneaux a{display:block;text-decoration:none;padding:clamp(.36rem,1.6vh,.72rem) 0;border-top:1px solid var(--filet);transition:border-color .3s,padding-left .5s var(--sortie)}
+.anneaux b{display:block;font:400 clamp(1.1rem,2.95vh,1.32rem)/1.25 Marcellus,serif}
+.anneaux span{display:block;font-size:clamp(.84rem,2vh,.9rem);line-height:clamp(1.2rem,3.9vh,1.75rem);color:var(--acier-clair)}
 .anneaux a:hover,.anneaux a:focus-visible,.anneaux a.vif{border-color:var(--ambre);padding-left:.7rem}
 .anneaux a.vif b,.anneaux a:hover b{color:var(--ambre-clair)}
-.temps{position:absolute;left:var(--marge);top:50%;translate:0 -50%;width:min(23rem,26vw);margin:0;font:400 clamp(2.2rem,3.9vw,3.9rem)/1.08 Marcellus,serif;opacity:0;filter:blur(8px);transition:opacity .6s,filter .7s var(--sortie);pointer-events:none}
+.temps{position:absolute;left:var(--marge);top:50%;translate:0 -50%;width:min(23rem,26vw);margin:0;font:400 clamp(2rem,min(3.9vw,8.4vh),3.9rem)/1.08 Marcellus,serif;opacity:0;filter:blur(8px);transition:opacity .6s,filter .7s var(--sortie);pointer-events:none}
 .temps.la{opacity:1;filter:none}
 .efface{opacity:0!important;pointer-events:none}
 .efface *{pointer-events:none}
@@ -61,7 +62,7 @@ main:focus,h1:focus{outline:none}
 
 .bande{padding-inline:var(--marge);max-width:96rem;margin-inline:auto}
 .suite{position:relative;background:var(--abysse)}
-.moi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6.5rem);align-items:center;padding-block:clamp(5rem,12vw,10rem)}
+.moi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6.5rem);align-items:center;padding-block:clamp(4rem,min(12vw,25vh),10rem)}
 .portrait{margin:0}
 .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;border-radius:4px}
 .moi h2{font-size:clamp(1.9rem,3.3vw,3.2rem);margin-bottom:2rem}
@@ -92,8 +93,8 @@ a:hover>.schema{border-color:var(--ambre)}
 .stage p{max-width:58ch}
 
 /* pages interieures */
-.ouverture{position:relative;padding:clamp(8rem,20vh,12rem) var(--marge) clamp(3rem,7vw,5.5rem);max-width:96rem;margin-inline:auto}
-.ouverture h1{font-size:clamp(2.8rem,6.6vw,6rem);line-height:1;margin-bottom:1.4rem;max-width:12ch}
+.ouverture{position:relative;padding:clamp(5.5rem,20vh,12rem) var(--marge) clamp(2rem,min(7vw,12vh),5.5rem);max-width:96rem;margin-inline:auto}
+.ouverture h1{font-size:clamp(2.6rem,min(6.6vw,13.2vh),6rem);line-height:1;margin-bottom:1.4rem;max-width:12ch}
 .ouverture p{font-size:1.22rem;line-height:1.55;max-width:46ch;color:var(--ivoire-doux);margin:0}
 .ouverture .actions{margin-top:1.8rem}
 .arc{position:absolute;right:0;top:0;width:min(46vw,43rem);height:100%;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(#000 60%,transparent)}
@@ -115,8 +116,8 @@ a:hover>.schema{border-color:var(--ambre)}
 .affiche{position:relative;min-height:min(78vh,46rem);display:flex;align-items:flex-end}
 .affiche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .affiche::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,rgb(11 16 24/.55),rgb(11 16 24/.1) 35%,var(--abysse) 92%)}
-.affiche>div{position:relative;z-index:1;padding:9rem var(--marge) 3rem;width:100%;max-width:96rem;margin-inline:auto}
-.affiche h1{font-size:clamp(2.8rem,6.6vw,6rem);line-height:1;margin:1rem 0 1.2rem}.affiche .question{max-width:44ch;font-size:1.3rem}
+.affiche>div{position:relative;z-index:1;padding:clamp(5.5rem,20vh,9rem) var(--marge) clamp(1.8rem,6.6vh,3rem);width:100%;max-width:96rem;margin-inline:auto}
+.affiche h1{font-size:clamp(2.6rem,min(6.6vw,13.2vh),6rem);line-height:1;margin:1rem 0 1.2rem}.affiche .question{max-width:44ch;font-size:1.3rem}
 .lecture{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,44rem);gap:clamp(2rem,7vw,8rem);padding-block:3rem 6rem}
 .resume{margin:0;align-self:start;position:sticky;top:6rem}.resume div{padding:.8rem 0;border-top:1px solid var(--filet)}
 .resume dt{color:var(--acier-clair);font-size:.92rem}.resume dd{margin:0}
@@ -151,8 +152,8 @@ figcaption{color:var(--acier-clair);font-size:.95rem;margin-top:.9rem}
  .tete.ouvert nav{display:flex}.tete nav a{font:400 1.6rem Marcellus,serif;padding:.7rem 0}
  .sur-scene .tete.ouvert .marque{opacity:1}
  .scene{height:380vh}
- .identite{right:var(--marge);width:auto;bottom:4.4rem}.identite h1{font-size:clamp(2.6rem,12.5vw,4rem);margin-bottom:.8rem}.identite h1 span{display:inline}
- .devise{font-size:1.06rem;margin-bottom:.7rem}.quoi{font-size:.95rem;line-height:1.5}
+ .identite{right:var(--marge);width:auto;bottom:4.4rem}.identite h1{font-size:clamp(2.2rem,min(12.5vw,13vh),4rem);margin-bottom:.8rem}.identite h1 span{display:inline}
+ .devise{font-size:1.06rem;line-height:1.5;margin-bottom:.7rem}.quoi{font-size:.95rem;line-height:1.5}
  .anneaux{display:none}
  .temps{top:auto;bottom:14vh;translate:none;width:auto;right:var(--marge);font-size:clamp(2.2rem,10vw,3.4rem)}
  .moi,.duo,.stage,.lecture,.jeux,.passions,.fiche,.competences>section,.projet-pro,.paire{grid-template-columns:minmax(0,1fr)}
@@ -179,8 +180,10 @@ strong{font-weight:600;color:var(--ivoire)}
 /* accueil sans JavaScript, sans 3D, puis avec */
 html:not(.js) .scene{height:100vh;height:100svh}
 html:not(.js) .bas-scene{display:none}
-/* L'image fixe a la taille et la place exactes du coffre 3D : --h suit la même règle que sa caméra. */
-.cadre{--h:min(100svh,max(62.5vw,66.67svh))}
+/* L'image fixe a la taille et la place exactes du coffre 3D : --h suit la même règle que sa caméra (1.85 dans coffre.js). */
+.cadre{--h:min(100svh,max(54.05vw,66.67svh));--bas:clamp(1.6rem,9vh,6rem);--col-min:13.6rem}
+@media (max-height:27rem){.cadre{--col-min:16.5rem}}
+@media (min-width:901px) and (max-height:23.5rem){.cadre{--bas:1.3rem}.anneaux span{display:none}}
 .fixe{position:absolute;left:50%;top:50%;translate:-50% -50%;height:var(--h);width:auto;max-width:none;transition:opacity .5s,filter .9s}
 /* En attendant l'introduction : le coffre est là, éteint, et une lumière en fait le tour. */
 .attend-intro .fixe,.en-intro .fixe{filter:brightness(0);transition:opacity .5s}
@@ -202,9 +205,9 @@ html:not(.js) .commandes,body:not(.coffre-pret) .rejouer{visibility:hidden}
 .ouvrir-coffre:hover{background:var(--ambre);color:var(--abysse)}
 .en-intro .commandes{opacity:0;pointer-events:none}
 .en-souvenir .identite,.en-souvenir .anneaux,.en-souvenir .commandes{opacity:0;visibility:hidden}
-.souvenirs{position:absolute;inset:0;z-index:3;display:grid;align-items:end;padding:6rem var(--marge) clamp(2.5rem,9vh,6rem);background:linear-gradient(90deg,rgb(11 16 24/.94),rgb(11 16 24/.72) 34%,transparent 58%);animation:parait .9s .5s both}
+.souvenirs{position:absolute;inset:0;z-index:3;display:grid;align-items:end;padding:clamp(4rem,12vh,6rem) var(--marge) var(--bas);overflow:auto;background:linear-gradient(90deg,rgb(11 16 24/.94),rgb(11 16 24/.72) 34%,transparent 58%);animation:parait .9s .5s both}
 @keyframes parait{from{opacity:0}}
-.mot{max-width:25rem}.mot h2{font-size:clamp(1.9rem,3vw,2.8rem);margin-bottom:1.2rem}.mot p{color:var(--ivoire-doux)}
+.mot{max-width:25rem}.mot h2{font-size:clamp(1.6rem,min(3vw,5.6vh),2.8rem);margin-bottom:clamp(.6rem,2.6vh,1.2rem)}.mot p{color:var(--ivoire-doux);font-size:clamp(.94rem,2.5vh,1.0625rem);line-height:clamp(1.4rem,4vh,1.75rem);margin-bottom:clamp(.5rem,2.6vh,1.15rem)}
 .mot .signature{font:400 1.6rem Marcellus,serif;color:var(--ambre-clair);margin-bottom:1rem}
 .fermer{padding:.4rem 0;text-decoration:underline;text-underline-offset:.3em;color:var(--acier-clair)}.fermer:hover{color:var(--ivoire)}
 .graves svg{position:absolute;width:clamp(3rem,5vw,5rem);fill:none;stroke:var(--ambre-clair);stroke-width:1.5;filter:drop-shadow(0 0 14px rgb(201 155 94/.55))}
@@ -225,7 +228,7 @@ html:not(.js) .commandes,body:not(.coffre-pret) .rejouer{visibility:hidden}
 /* fiches */
 .affiche.dessin{background:radial-gradient(70% 100% at 80% 40%,#1a222d,var(--abysse) 75%);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;max-width:96rem;margin-inline:auto;min-height:min(70vh,40rem)}
 .affiche.dessin::after{display:none}
-.affiche.dessin .schema,.affiche.dessin .a-cote{margin:8rem var(--marge) 3rem 0;align-self:end;width:auto;max-width:none}
+.affiche.dessin .schema,.affiche.dessin .a-cote{margin:clamp(5rem,18vh,8rem) var(--marge) clamp(1.8rem,6.6vh,3rem) 0;align-self:end;width:auto;max-width:none}
 .affiche.dessin .a-cote{position:static;height:auto;width:calc(100% - var(--marge));object-fit:contain;border-radius:4px;opacity:1;mask:none;filter:none}
 .affiche .mention{margin:1rem 0 0}
 .texte .lien{color:var(--ambre-clair)}

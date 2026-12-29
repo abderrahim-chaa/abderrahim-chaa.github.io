@@ -137,7 +137,7 @@ export async function creerCoffre(canvas,{mobile=false,reduit=false}={}){
     lames.forEach(l=>l.rotation.z=ir*2.05);iris.position.z=-.02+ecl*.12;
     cpu.g.position.z=-.34+ir*.3+ecl*.1;cpu.pistes.emissiveIntensity=ir*1.9;cpu.de.emissiveIntensity=ir*(1.5+(reduit?0:Math.sin(s*1.7)*.25));coeur.intensity=ir*3.5*(1+lu*.45);
     G.rotation.y=cur.x*.16-ecl*.55;G.rotation.x=-cur.y*.11+ecl*.2;
-    const portrait=W/H<.8, d0=portrait?30:23.6*Math.min(1.5,Math.max(1,1.6/(W/H))), d=lerp(lerp(d0,portrait?29:24,ecl),portrait?15:12.5,ss(p,.74,1)*(1-ecl))-cur.ouv*8;
+    const portrait=W/H<.8, d0=portrait?30:23.6*Math.min(1.5,Math.max(1,1.85/(W/H))), d=lerp(lerp(d0,portrait?29:24,ecl),portrait?15:12.5,ss(p,.74,1)*(1-ecl))-cur.ouv*8;
     cam.position.set(0,0,d);cam.lookAt(0,0,0);
     G.position.x=portrait?0:.22+ecl*1.1+ss(p,.7,1)*(1-ecl)*1.75*(1-cur.ouv);
     G.position.y=portrait?lerp(3.5,.9,ss(p,.1,.4)):0;
