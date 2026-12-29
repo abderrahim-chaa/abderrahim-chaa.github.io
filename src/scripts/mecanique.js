@@ -25,6 +25,7 @@ export function bruit(nom, volume, vitesse = 1, musique = false, depuis = 0) {
   if (!v || !bruits[nom] || ctx.state !== 'running') return false;
   const s = ctx.createBufferSource(), g = ctx.createGain();
   s.buffer = bruits[nom]; s.playbackRate.value = vitesse; g.gain.value = v;
+  if (depuis > .15) { g.gain.value = 0; g.gain.setTargetAtTime(v, ctx.currentTime, .15); } // pris en route : il monte doucement
   s.connect(g).connect(ctx.destination); s.start(0, depuis);
   // Deux crans ne s'empilent pas : le nouveau étouffe le précédent.
   if (nom === 'cran') { precedent?.gain.setTargetAtTime(0, ctx.currentTime, 0.013); precedent = g; }

@@ -79,9 +79,10 @@ function accueil() {
     if (!coffre || reduit) return finIntro();
     finIntro(); scrollTo(0, 0); corps.classList.add('en-intro'); html.classList.remove('attend-intro');
     coffre.et.intro = 0;
-    const t0 = performance.now();
+    // L'horloge avance avec les images affichées : si la machine s'arrête un instant, l'introduction l'attend au lieu de sauter.
+    let x = 0, avant = 0;
     const pas = (t) => {
-      const x = Math.min(1, Math.max(0, (t - t0) / 3600));
+      x = Math.min(1, x + (avant ? Math.min(100, Math.max(0, t - avant)) : 0) / 3600); avant = t;
       coffre.et.intro = x;
       // Le son des anneaux part dès qu'il le peut, calé sur l'image. À la première visite, il attend un clic ou une touche : règle des navigateurs.
       if (!taire && x < 0.9) taire = bruit('anneaux', 0.9, 1, x * 3.6) || null;
@@ -91,10 +92,10 @@ function accueil() {
   }
   ecoute($('.passer'), 'click', finIntro);
   ecoute($('.rejouer'), 'click', joueIntro);
-  const interrompt = () => corps.classList.contains('en-intro') && finIntro();
+  const interrompt = () => (corps.classList.contains('en-intro') || html.classList.contains('attend-intro')) && finIntro();
   ecoute(window, 'wheel', interrompt, { passive: true });
   ecoute(window, 'touchmove', interrompt, { passive: true });
-  ecoute(document, 'visibilitychange', () => document.hidden && interrompt());
+  ecoute(document, 'visibilitychange', () => document.hidden && corps.classList.contains('en-intro') && finIntro());
 
   ecoute(cadre, 'pointermove', (e) => {
     if (!coffre || occupe || e.pointerType === 'touch' || corps.classList.contains('en-souvenir')) return;
@@ -122,7 +123,7 @@ function accueil() {
   }
   ecoute(window, 'keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (corps.classList.contains('en-intro')) finIntro();
+    interrompt();
     if (corps.classList.contains('en-souvenir')) souvenir(false);
   });
 
@@ -143,7 +144,11 @@ function accueil() {
     try {
       const [{ creerCoffre }] = await Promise.all([import('./coffre.js'), document.fonts.load('40px Marcellus').catch(() => {})]);
       if (signal.aborted) return; // la page a déjà changé
-      neuf = creerCoffre(toile, { mobile: petit, reduit });
+      neuf = await creerCoffre(toile, { mobile: petit, reduit });
+      await neuf.prete();
+      // Page ouverte dans un onglet en arrière-plan : on attend le visiteur pour commencer.
+      if (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
+      if (signal.aborted) { neuf.detruire(); return; }
     } catch {
       // Pas de 3D sur cet appareil : l'image fixe du coffre reste en place.
       html.classList.remove('attend-intro');
@@ -153,8 +158,8 @@ function accueil() {
     // Carte graphique interrompue : l'image fixe revient, et la prochaine visite recrée un coffre.
     toile.addEventListener('webglcontextlost', () => { document.body.classList.remove('coffre-pret'); coffre?.pause(); coffre = null; });
     if (html.classList.contains('attend-intro') && !direct && scrollY < 10) joueIntro(); else { html.classList.remove('attend-intro'); coffre.et.intro = 1; }
-    defile();
-    requestAnimationFrame(() => requestAnimationFrame(() => corps.classList.add('coffre-pret')));
+    defile(); coffre.image(performance.now()); coffre.reprise();
+    corps.classList.add('coffre-pret');
     if (direct) souvenir(true);
   })();
 }

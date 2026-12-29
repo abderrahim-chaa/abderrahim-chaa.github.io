@@ -17,7 +17,11 @@ const mobile = await getImage({ src: fixePetit, format: 'webp', quality: 74 });
       try {
         if (!localStorage.getItem('intro-vue') && !matchMedia('(prefers-reduced-motion:reduce)').matches && location.hash !== '#souvenirs') {
           h.classList.add('attend-intro');
-          setTimeout(function () { h.classList.remove('attend-intro'); }, 5000);
+          // Connexion très lente : au bout de 7 secondes à l'écran, le texte s'affiche sans attendre le coffre.
+          (function compte() {
+            if (document.hidden) document.addEventListener('visibilitychange', compte, { once: true });
+            else setTimeout(function () { h.classList.remove('attend-intro'); }, 7000);
+          })();
         }
       } catch (e) {}
     })(document.documentElement);
@@ -29,6 +33,7 @@ const mobile = await getImage({ src: fixePetit, format: 'webp', quality: 74 });
         <img class="fixe" src={large.src} width={fixe.width} height={fixe.height} alt="" fetchpriority="high">
       </picture>
       <canvas id="coffre" aria-hidden="true"></canvas>
+      <i class="veille" aria-hidden="true"></i>
       <div class="identite">
         <h1>Abderrahim <span>Chaa</span></h1>
         <p class="devise">Comprendre ce qui existe, explorer ce qui est possible et construire ce que j'imagine.</p>
